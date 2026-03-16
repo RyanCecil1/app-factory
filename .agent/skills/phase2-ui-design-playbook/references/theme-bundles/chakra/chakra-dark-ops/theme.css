@@ -1,0 +1,125 @@
+/* ============================================================
+   CHAKRA UI — DARK OPS THEME
+   Dark only. No light mode. Terminal/operator aesthetic.
+   JetBrains Mono. Neon cyan + green. 2px radius. LOCKED.
+   ============================================================ */
+
+:root,
+[data-theme="dark"] {
+  /* --- Core backgrounds ------------------------------------- */
+  --do-bg:           #0f0f0f;   /* page background — LOCKED */
+  --do-surface:      #161616;   /* card / panel surface */
+  --do-surface-2:    #1c1c1c;   /* elevated surface */
+  --do-sidebar-bg:   #0a0a0a;   /* deepest black — LOCKED */
+  --do-sidebar-border: #1a1a1a;
+
+  /* --- Neon accent colors — LOCKED ------------------------ */
+  --do-cyan:         #00ffff;   /* primary accent */
+  --do-green:        #00ff00;   /* secondary / success */
+  --do-red:          #ff3333;   /* error / critical */
+  --do-yellow:       #ffff00;   /* warning */
+  --do-white:        #e8e8e8;   /* primary text */
+  --do-gray:         #666666;   /* muted text */
+  --do-dim:          #333333;   /* borders, dividers */
+
+  /* --- Typography ------------------------------------------- */
+  --do-font-body:      'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --do-font-heading:   'JetBrains Mono', monospace;
+  --do-font-mono:      'JetBrains Mono', monospace;
+  --do-font-size-base: 13px;
+  --do-line-height:    1.5;
+  --do-letter-spacing: 0.02em;
+
+  /* --- Radius (minimal) ------------------------------------ */
+  --do-radius-none: 0px;
+  --do-radius-sm:   2px;   /* default — LOCKED */
+  --do-radius-md:   2px;
+  --do-radius-lg:   2px;
+  --do-radius-full: 9999px;
+
+  /* --- Glow effects ---------------------------------------- */
+  --do-glow-cyan:  0 0 8px rgba(0,255,255,0.6), 0 0 20px rgba(0,255,255,0.3);
+  --do-glow-green: 0 0 8px rgba(0,255,0,0.6),   0 0 20px rgba(0,255,0,0.3);
+  --do-glow-red:   0 0 8px rgba(255,51,51,0.6),  0 0 20px rgba(255,51,51,0.3);
+
+  /* --- Border styles --------------------------------------- */
+  --do-border:       1px solid #333333;
+  --do-border-cyan:  1px solid #00ffff;
+  --do-border-green: 1px solid #00ff00;
+
+  /* --- Spacing --------------------------------------------- */
+  --do-space-1: 4px;
+  --do-space-2: 8px;
+  --do-space-3: 12px;
+  --do-space-4: 16px;
+  --do-space-6: 24px;
+  --do-space-8: 32px;
+
+  /* --- Layout dimensions ----------------------------------- */
+  --do-sidebar-width:   200px;   /* LOCKED — narrowest sidebar in suite */
+  --do-header-height:   44px;
+  --do-statusbar-height: 22px;
+
+  /* --- Status bar at bottom -------------------------------- */
+  --do-statusbar-bg:  #050505;
+  --do-statusbar-fg:  #00ffff;
+  --do-statusbar-sep: #222222;
+
+  /* --- Scanline overlay (opt-in) -------------------------- */
+  --do-scanline-opacity: 0.03;
+
+  /* --- Transitions (snappy) -------------------------------- */
+  --do-transition-fast:   60ms linear;
+  --do-transition-normal: 100ms linear;
+
+  /* --- Z-index scale --------------------------------------- */
+  --do-z-sidebar:   100;
+  --do-z-header:    200;
+  --do-z-overlay:   300;
+  --do-z-modal:     400;
+  --do-z-toast:     500;
+  --do-z-tooltip:   600;
+  --do-z-statusbar: 700;
+}
+
+/* Neon glow helpers ----------------------------------------- */
+.glow-cyan  { box-shadow: var(--do-glow-cyan);  color: var(--do-cyan);  }
+.glow-green { box-shadow: var(--do-glow-green); color: var(--do-green); }
+.glow-red   { box-shadow: var(--do-glow-red);   color: var(--do-red);   }
+
+.border-glow-cyan  { border: var(--do-border-cyan);  box-shadow: var(--do-glow-cyan);  }
+.border-glow-green { border: var(--do-border-green); box-shadow: var(--do-glow-green); }
+
+/* Scanline overlay opt-in ------------------------------------ */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,var(--do-scanline-opacity)) 2px,
+    rgba(0,0,0,var(--do-scanline-opacity)) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Desktop-only enforcement ----------------------------------- */
+@media (max-width: 767px) {
+  body::before {
+    content: 'DESKTOP REQUIRED';
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f0f0f;
+    color: #00ffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    z-index: 99999;
+  }
+}

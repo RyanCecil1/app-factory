@@ -1,0 +1,89 @@
+{
+  "bundle": "tailwind-data-dense-pro",
+  "library": "tailwind-ui",
+  "version": "tailwindcss@3.x + tailwind-ui patterns",
+  "colorMode": "both",
+  "defaultColorMode": "system",
+
+  "locked": [
+    {
+      "token": "primary color",
+      "value": "#1350C4 (brand-500)",
+      "locked_reason": "Corporate blue is the enterprise identity. Cannot be softened."
+    },
+    {
+      "token": "sidebar background",
+      "value": "bg-[#1E2636] — no dark: variant",
+      "locked_reason": "Sidebar is always dark navy. No light mode variant."
+    },
+    {
+      "token": "border radius",
+      "value": "rounded (4px via config)",
+      "locked_reason": "4px defines enterprise crispness. rounded-lg+ is forbidden."
+    },
+    {
+      "token": "font family",
+      "value": "IBM Plex Sans + IBM Plex Mono",
+      "locked_reason": "IBM Plex is the enterprise font. Non-negotiable."
+    },
+    {
+      "token": "base font size",
+      "value": "13px",
+      "locked_reason": "Smaller size enables density. Do not upsize."
+    },
+    {
+      "token": "toolbar height",
+      "value": "h-12 (48px)",
+      "locked_reason": "Dense 48px toolbar. Not h-14 (56px) or h-16 (64px)."
+    },
+    {
+      "token": "default table row height",
+      "value": "h-9 (36px)",
+      "locked_reason": "Compact row height is core value proposition."
+    }
+  ],
+
+  "flags": {
+    "tableDensity": {
+      "default": "compact",
+      "options": ["compact", "standard"],
+      "tailwindClasses": { "compact": "h-9", "standard": "h-11" },
+      "description": "compact = h-9 (36px), standard = h-11 (44px). h-8 or shorter is forbidden."
+    },
+    "tableZebra": {
+      "default": true,
+      "tailwindClass": "even:bg-gray-50 dark:even:bg-gray-800/30 on <tr>"
+    },
+    "cardStyle": {
+      "default": "elevated",
+      "options": ["elevated", "outline"],
+      "tailwindClasses": {
+        "elevated": "shadow-sm",
+        "outline": "border border-gray-200 dark:border-gray-700 shadow-none"
+      }
+    },
+    "compactControls": {
+      "default": true,
+      "description": "All form controls use xs/sm sizing in toolbars and table pages."
+    }
+  },
+
+  "agent_instructions": {
+    "critical": "Tailwind UI = copy-paste patterns with utility classes. No theme object.",
+    "darkMode": "darkMode: 'class'. Follow OS preference via JS: if matchMedia prefers-dark, add 'dark' to <html>.",
+    "colors": "Always brand-* from config. Never Tailwind's built-in blue.",
+    "shadows": "shadow-sm on cards. shadow-none on buttons. No tinted shadows.",
+    "radius": "rounded (4px) everywhere. Max rounded-md (6px) for modals. Nothing larger.",
+    "fonts": "font-sans = IBM Plex Sans. font-mono = IBM Plex Mono. Both in config.",
+    "spacing": "Tight: p-4 cards, gap-4 grids. Never p-6 in this theme.",
+    "tables": "h-9 rows (compact default). h-11 rows (standard). Never h-8. Full-width, overflow-x-auto container.",
+    "sidebar": "Always bg-[#1E2636]. No dark: prefix. No conditional class.",
+    "headlessUI": "Use @headlessui/react for Dialog, Popover, Menu, Combobox.",
+    "icons": "@heroicons/react — mini variant (16px) preferred in dense contexts."
+  },
+
+  "tailwindConfigReference": {
+    "description": "Add to tailwind.config.js",
+    "code": "module.exports = {\n  darkMode: 'class',\n  theme: {\n    extend: {\n      colors: {\n        brand: {\n          50:  '#e8eef9',\n          100: '#c4d3f2',\n          200: '#90aee7',\n          300: '#5c89dc',\n          400: '#336cd4',\n          500: '#1350C4',\n          600: '#1147b0',\n          700: '#0e3c96',\n          800: '#0b327d',\n          900: '#082255',\n        },\n      },\n      fontFamily: {\n        sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],\n        mono: ['IBM Plex Mono', 'Fira Code', 'monospace'],\n      },\n      fontSize: {\n        base: ['13px', { lineHeight: '1.4' }],\n      },\n      borderRadius: {\n        DEFAULT: '4px',\n        sm:  '2px',\n        md:  '6px',\n        lg:  '4px',\n      },\n      zIndex: {\n        sidebar: '100',\n        header:  '200',\n        overlay: '300',\n        modal:   '400',\n        toast:   '500',\n        tooltip: '600',\n      },\n    },\n  },\n}"
+  }
+}

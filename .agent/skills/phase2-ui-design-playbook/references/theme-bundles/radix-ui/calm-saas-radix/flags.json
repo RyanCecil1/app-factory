@@ -1,0 +1,130 @@
+{
+  "$schema": "calm-saas-radix-flags/v1",
+  "bundle": "Calm SaaS (Radix UI)",
+  "version": "1.0",
+  "description": "Allowed variation flags. Base system is Radix UI Primitives + Radix Colors. Semantically identical to Calm SaaS (shadcn) but uses unstyled Radix Primitives instead of shadcn components.",
+
+  "radix_dependencies": [
+    "@radix-ui/colors",
+    "@radix-ui/react-dialog",
+    "@radix-ui/react-dropdown-menu",
+    "@radix-ui/react-select",
+    "@radix-ui/react-switch",
+    "@radix-ui/react-checkbox",
+    "@radix-ui/react-toast",
+    "@radix-ui/react-tabs",
+    "@radix-ui/react-tooltip",
+    "@radix-ui/react-popover",
+    "@radix-ui/react-navigation-menu",
+    "@radix-ui/react-scroll-area",
+    "@radix-ui/react-separator",
+    "@radix-ui/react-avatar",
+    "@radix-ui/react-progress"
+  ],
+
+  "flags": {
+
+    "navStyle": {
+      "type": "enum",
+      "options": ["sidebar", "topbar"],
+      "default": "sidebar",
+      "description": "'sidebar' = 240px left rail using ScrollArea + custom nav. 'topbar' = NavigationMenu.Root horizontal bar (64px)."
+    },
+
+    "tableDensity": {
+      "type": "enum",
+      "options": ["comfortable", "compact"],
+      "default": "comfortable",
+      "description": "comfortable=52px rows, compact=36px rows. Tables wrapped in ScrollArea for horizontal overflow."
+    },
+
+    "cardStyle": {
+      "type": "enum",
+      "options": ["outlined", "elevated"],
+      "default": "outlined",
+      "description": "'outlined' = 1px border var(--color-border). 'elevated' = var(--shadow-2), no border."
+    },
+
+    "buttonStyle": {
+      "type": "enum",
+      "options": ["filled", "outlined"],
+      "default": "filled",
+      "description": "Primary CTA treatment."
+    },
+
+    "sidebarCollapsible": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow sidebar to collapse to 64px icon rail."
+    },
+
+    "pageHeaderDivider": {
+      "type": "boolean",
+      "default": true,
+      "description": "border-bottom on page header using var(--color-border)."
+    },
+
+    "tableStriped": {
+      "type": "boolean",
+      "default": false,
+      "description": "Alternate row background using var(--color-background-subtle) on odd rows."
+    },
+
+    "inputSize": {
+      "type": "enum",
+      "options": ["default", "sm"],
+      "default": "default",
+      "description": "'default' = var(--height-control) 44px. 'sm' = var(--height-control-sm) 32px."
+    },
+
+    "scrollAreaVariant": {
+      "type": "enum",
+      "options": ["radix", "native"],
+      "default": "radix",
+      "description": "Use Radix ScrollArea for all scrollable regions, or fall back to native overflow-auto."
+    },
+
+    "animationStyle": {
+      "type": "enum",
+      "options": ["standard", "reduced"],
+      "default": "standard",
+      "description": "'standard' = full enter/exit animations on Radix overlays. 'reduced' = respects prefers-reduced-motion."
+    },
+
+    "tooltipProvider": {
+      "type": "object",
+      "default": { "delayDuration": 400, "skipDelayDuration": 100 },
+      "description": "Radix TooltipProvider config. delayDuration: ms before tooltip shows. skipDelayDuration: ms to re-show if moved between triggers."
+    },
+
+    "colorMode": {
+      "type": "enum",
+      "options": ["light", "dark", "system"],
+      "default": "light",
+      "description": "Color mode. Radix Colors dark scales auto-apply when .dark class is on <html>."
+    },
+
+    "chartType": {
+      "type": "enum",
+      "options": ["line", "bar", "area"],
+      "default": "line",
+      "description": "Default chart type for time-series widgets."
+    }
+
+  },
+
+  "locked": [
+    "All token values in theme.css (Radix Colors + custom semantic tokens)",
+    "Border radius: --radius-sm (4px), --radius (8px), --radius-lg (12px), --radius-full (pill)",
+    "Typography: Geist + Geist Mono only",
+    "Icon library: Lucide outline only, stroke 1.5",
+    "Radix Primitives: listed in radix_dependencies — do not substitute with custom implementations",
+    "Focus ring: 2px solid var(--color-focus-ring), offset 2px",
+    "Animation max duration: 300ms",
+    "Overlay backdrop: bg-black/40",
+    "Spacing scale: Tailwind defaults only",
+    "Max content width: 1280px"
+  ],
+
+  "instructions_for_agents": "This bundle uses Radix UI Primitives, NOT shadcn components. All interactive components (Dialog, Select, Dropdown, Switch, Checkbox, etc.) must use the corresponding Radix Primitive. Style via Tailwind utility classes + data-state attribute selectors. Color tokens reference var(--color-*) from theme.css — do NOT use raw Tailwind color classes (no bg-blue-500). Before generating screens, output config: { navStyle, tableDensity, cardStyle, scrollAreaVariant, colorMode }. Refer to bundle.rules.md for Radix-specific markup patterns. Output WARNING rather than guessing."
+}

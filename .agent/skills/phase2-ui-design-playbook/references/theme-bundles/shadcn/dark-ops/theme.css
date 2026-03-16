@@ -1,0 +1,114 @@
+/* ============================================================
+   DARK OPS — theme.css
+   Dark, high-contrast, operator-grade. Zero fluff, maximum signal.
+   shadcn/ui HSL variable contract v1.0
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* ── Dark Ops is always dark — :root IS the dark theme ── */
+
+    /* ── Core Background / Surface ── */
+    --background:        0 0% 6%;           /* #0f0f0f near-black */
+    --foreground:        0 0% 93%;          /* #ededed high-contrast white */
+
+    --card:              0 0% 9%;           /* #171717 */
+    --card-foreground:   0 0% 93%;
+
+    --popover:           0 0% 11%;
+    --popover-foreground: 0 0% 93%;
+
+    /* ── Brand / Primary — electric cyan ── */
+    --primary:           180 100% 50%;      /* #00ffff cyber cyan */
+    --primary-foreground: 0 0% 6%;          /* black on cyan */
+
+    /* ── Secondary ── */
+    --secondary:         0 0% 13%;          /* #212121 surface lift */
+    --secondary-foreground: 0 0% 80%;
+
+    --muted:             0 0% 11%;
+    --muted-foreground:  0 0% 50%;          /* #808080 mid-gray */
+
+    /* ── Accent — neon green for active states ── */
+    --accent:            120 100% 50%;      /* #00ff00 terminal green */
+    --accent-foreground: 0 0% 6%;
+
+    /* ── Destructive — hot red ── */
+    --destructive:       0 100% 55%;        /* #ff1a1a */
+    --destructive-foreground: 0 0% 100%;
+
+    /* ── Borders & Inputs — visible but subtle ── */
+    --border:            0 0% 18%;          /* #2e2e2e */
+    --input:             0 0% 13%;
+    --ring:              180 100% 50%;      /* cyan ring */
+
+    /* ── Radius — sharp, military ── */
+    --radius:            0.125rem;          /* 2px — near-zero */
+
+    /* ── Sidebar — deeper black ── */
+    --sidebar-background:     0 0% 4%;
+    --sidebar-foreground:     0 0% 70%;
+    --sidebar-primary:        180 100% 50%;
+    --sidebar-primary-foreground: 0 0% 6%;
+    --sidebar-accent:         0 0% 9%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border:         0 0% 10%;
+    --sidebar-ring:           180 100% 50%;
+
+    /* ── Chart Palette ── */
+    --chart-1: 180 100% 50%;   /* cyan — primary     */
+    --chart-2: 120 100% 50%;   /* green — secondary  */
+    --chart-3: 45 100% 55%;    /* amber — warning    */
+    --chart-4: 275 100% 65%;   /* violet — tertiary  */
+    --chart-5: 0 100% 55%;     /* red — alert        */
+
+    /* ── Density tokens ── */
+    --spacing-row:       0.5rem;
+    --font-size-table:   0.8125rem;
+    --font-size-label:   0.6875rem;         /* 11px — terminal feel */
+  }
+
+  /* Light mode fallback — Dark Ops doesn't have a true light mode.
+     If forced, use a dark-gray surface, never full white. */
+  :root[data-theme="light-fallback"] {
+    --background:        210 10% 16%;
+    --foreground:        0 0% 90%;
+    --card:              210 10% 20%;
+    --border:            210 10% 26%;
+  }
+}
+
+/* ── Scanline overlay (opt-in via .scanlines class on <body>) ── */
+body.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    hsl(0 0% 0% / 0.03) 2px,
+    hsl(0 0% 0% / 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Monospace body for operator feel ── */
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Neon glow helpers ── */
+.glow-cyan  { text-shadow: 0 0 8px hsl(180 100% 50% / 0.8); }
+.glow-green { text-shadow: 0 0 8px hsl(120 100% 50% / 0.8); }
+.glow-red   { text-shadow: 0 0 8px hsl(0 100% 55% / 0.8);   }
+
+/* Border glow variant */
+.border-glow-cyan  { box-shadow: 0 0 0 1px hsl(180 100% 50% / 0.5), 0 0 12px hsl(180 100% 50% / 0.15); }
+.border-glow-green { box-shadow: 0 0 0 1px hsl(120 100% 50% / 0.5), 0 0 12px hsl(120 100% 50% / 0.15); }

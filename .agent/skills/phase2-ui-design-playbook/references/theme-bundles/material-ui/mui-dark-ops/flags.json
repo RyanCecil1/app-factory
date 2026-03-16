@@ -1,0 +1,102 @@
+{
+  "theme": "mui-dark-ops",
+  "version": "1.0.0",
+  "description": "MUI v5 — Dark, high-contrast, operator-grade. JetBrains Mono, 2px radius, cyan/green neon.",
+  "baseTheme": "material-ui",
+  "muiVersion": ">=5.14.0",
+  "requiredPackages": [
+    "@mui/material",
+    "@mui/icons-material",
+    "@mui/x-data-grid",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+
+  "flags": {
+    "colorScheme": {
+      "default": "dark",
+      "options": ["dark"],
+      "description": "Always dark. No light scheme. Locked."
+    },
+    "accentColor": {
+      "default": "cyan",
+      "options": ["cyan", "green", "amber"],
+      "description": "Primary neon accent. Drives primary.main, glow utilities, active states."
+    },
+    "scanlines": {
+      "default": false,
+      "options": [true, false],
+      "description": "Add scanline texture via body.scanlines CSS class."
+    },
+    "statusBar": {
+      "default": true,
+      "options": [true, false],
+      "description": "Show 22px fixed bottom status bar with system state info."
+    },
+    "liveClock": {
+      "default": false,
+      "options": [true, false],
+      "description": "Show HH:MM:SS monospace clock in AppBar."
+    },
+    "drawerWidth": {
+      "default": 200,
+      "options": [160, 200, 220],
+      "description": "Sidebar drawer width in px."
+    },
+    "drawerCollapsible": {
+      "default": false,
+      "options": [true, false],
+      "description": "Allow drawer to collapse to 48px icon-rail."
+    },
+    "density": {
+      "default": "compact",
+      "options": ["compact"],
+      "description": "Always compact. Locked for operator density."
+    },
+    "alertBrackets": {
+      "default": true,
+      "options": [true, false],
+      "description": "Prefix all status Chip/Alert text with [TYPE] bracket notation."
+    },
+    "glowEffects": {
+      "default": true,
+      "options": [true, false],
+      "description": "Apply box-shadow glow on active cards and focused inputs."
+    },
+    "cornerMarks": {
+      "default": false,
+      "options": [true, false],
+      "description": "Add L-shaped corner decorations on active Card components."
+    }
+  },
+
+  "locked": [
+    "colorScheme",
+    "fontFamily",
+    "borderRadius",
+    "density",
+    "buttonCase"
+  ],
+
+  "locked_reason": {
+    "colorScheme": "No light mode. Dark Ops is a dark-environment operator tool.",
+    "fontFamily": "Monospace is not stylistic — it is functional. Terminal data requires mono.",
+    "borderRadius": "2px. Near-zero radius is a core identity of the operator aesthetic.",
+    "density": "compact always. Operator tools maximize information per viewport.",
+    "buttonCase": "Uppercase is kept for operator convention. Unlike Data Dense Pro, uppercase stays."
+  },
+
+  "agent_instructions": {
+    "general": "Always read bundle.rules.md and layout.rules.md before generating UI.",
+    "colorScheme": "Never set defaultColorScheme to light. Never add a light colorScheme to the theme object.",
+    "buttons": "Default variant=outlined. Only use variant=contained for color=error confirmations.",
+    "status": "All status labels use bracket notation: [OK], [WARN], [CRIT], [PEND], [OFFLINE].",
+    "loading": "No Skeleton components. Use Typography with [LOADING...] text and sx={{ animation: 'pulse 1.5s infinite' }}.",
+    "cards": "Use CardHeader with caption variant for ALL card titles. Always uppercase, text.secondary color.",
+    "glow": "Active primary elements get sx={{ boxShadow: 'var(--border-glow-cyan)' }}. Critical elements get var(--glow-red).",
+    "drawer": "Drawer background is always var(--drawer-bg) = #050505. Never use MUI theme color.",
+    "mobile": "Show [ERROR] DESKTOP VIEWPORT REQUIRED screen on breakpoints below md.",
+    "snackbar": "Always anchorOrigin bottom-left for operator convention. Not bottom-right.",
+    "charts": "Prefer line/area for time-series, bar for comparisons. Use --chart-1 through --chart-5. No pie."
+  }
+}

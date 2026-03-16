@@ -1,0 +1,132 @@
+/* ============================================================
+   PWA ENTERPRISE — Theme Bundle v1.0
+   Format: shadcn/ui CSS variables (HSL)
+   Personality: Simple, light, enterprise-grade, mobile-first.
+   Optimized for Progressive Web Apps — touch targets, offline
+   states, native-feeling UI on iOS and Android.
+   Radius: 10px — friendly but professional, native-app feel
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* ── Core backgrounds ── */
+    --background:          0 0% 96%;      /* iOS/Android-style off-white */
+    --foreground:          220 18% 9%;
+
+    /* ── Card / surface ── */
+    --card:                0 0% 100%;
+    --card-foreground:     220 18% 9%;
+
+    /* ── Popover ── */
+    --popover:             0 0% 100%;
+    --popover-foreground:  220 18% 9%;
+
+    /* ── Primary — trustworthy enterprise blue ── */
+    --primary:             215 85% 46%;
+    --primary-foreground:  0 0% 100%;
+
+    /* ── Secondary — neutral grey ── */
+    --secondary:           220 10% 91%;
+    --secondary-foreground:220 14% 18%;
+
+    /* ── Muted ── */
+    --muted:               220 10% 94%;
+    --muted-foreground:    220 8% 48%;
+
+    /* ── Accent ── */
+    --accent:              215 70% 92%;
+    --accent-foreground:   215 85% 36%;
+
+    /* ── Destructive ── */
+    --destructive:         0 82% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* ── Borders & inputs ── */
+    --border:              220 10% 88%;
+    --input:               220 10% 88%;
+    --ring:                215 85% 46%;
+
+    /* ── Shape: native-app-friendly ── */
+    --radius:              0.625rem;      /* 10px */
+
+    /* ── Status ── */
+    --success:             142 65% 38%;
+    --success-foreground:  0 0% 100%;
+    --warning:             38 90% 46%;
+    --warning-foreground:  0 0% 100%;
+    --info:                199 80% 44%;
+    --info-foreground:     0 0% 100%;
+
+    /* ── Native UI chrome ── */
+    --nav-bar-bg:          255 255% 100%;    /* bottom nav / top nav bar */
+    --tab-bar-bg:          0 0% 99%;
+    --tab-bar-border:      220 10% 88%;
+    --safe-area-bottom:    env(safe-area-inset-bottom, 0px);
+
+    /* ── Chart palette ── */
+    --chart-1:             215 85% 46%;
+    --chart-2:             142 65% 38%;
+    --chart-3:             38  90% 46%;
+    --chart-4:             280 60% 52%;
+    --chart-5:             0   82% 52%;
+
+    /* ── Sidebar (tablet+) ── */
+    --sidebar-background:  0 0% 100%;
+    --sidebar-foreground:  220 14% 14%;
+    --sidebar-border:      220 10% 88%;
+    --sidebar-accent:      215 70% 90%;
+    --sidebar-accent-foreground: 215 85% 36%;
+    --sidebar-primary:     215 85% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-ring:        215 85% 46%;
+  }
+
+  .dark {
+    --background:          220 16% 8%;
+    --foreground:          220 10% 92%;
+
+    --card:                220 14% 11%;
+    --card-foreground:     220 10% 92%;
+
+    --popover:             220 14% 13%;
+    --popover-foreground:  220 10% 92%;
+
+    --primary:             215 85% 58%;
+    --primary-foreground:  220 16% 8%;
+
+    --secondary:           220 12% 17%;
+    --secondary-foreground:220 10% 75%;
+
+    --muted:               220 12% 15%;
+    --muted-foreground:    220 8% 52%;
+
+    --accent:              215 45% 22%;
+    --accent-foreground:   215 85% 68%;
+
+    --destructive:         0 75% 54%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border:              220 12% 20%;
+    --input:               220 12% 20%;
+    --ring:                215 85% 58%;
+
+    --success:             142 60% 44%;
+    --warning:             38  85% 50%;
+    --info:                199 75% 48%;
+
+    --chart-1:             215 85% 58%;
+    --chart-2:             142 60% 44%;
+    --chart-3:             38  85% 50%;
+    --chart-4:             280 60% 60%;
+    --chart-5:             0   75% 56%;
+
+    --sidebar-background:  220 18% 7%;
+    --sidebar-foreground:  220 10% 82%;
+    --sidebar-border:      220 12% 18%;
+    --sidebar-accent:      215 45% 20%;
+    --sidebar-accent-foreground: 215 85% 68%;
+    --sidebar-primary:     215 85% 58%;
+    --sidebar-primary-foreground: 220 16% 8%;
+    --sidebar-ring:        215 85% 58%;
+  }
+}

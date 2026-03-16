@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase4Output",
+  "description": "Build log for Phase 4. Written incrementally as features are completed. Consumed by Phase 5 (QA) agent.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "approved",
+    "setup_approved",
+    "features",
+    "test_suite",
+    "files_generated",
+    "open_questions"
+  ],
+  "properties": {
+    "version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "approved": {
+      "type": "boolean",
+      "description": "Set to true only when all features approved AND tests pass. Gates Phase 5.",
+      "default": false
+    },
+    "setup_approved": {
+      "type": "boolean",
+      "description": "Set to true when user approves Sub-Phase 4.1 (project setup).",
+      "default": false
+    },
+    "features": {
+      "type": "array",
+      "description": "One entry per feature in the build queue.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status", "files", "tests"],
+        "properties": {
+          "id": { "type": "integer", "description": "Feature queue number" },
+          "name": { "type": "string" },
+          "priority_group": {
+            "type": "string",
+            "enum": ["foundation", "auth", "profile", "domain", "storage", "annotations", "secondary", "cross-cutting"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "approved", "skipped"]
+          },
+          "files": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of files generated for this feature"
+          },
+          "tests": {
+            "type": "object",
+            "properties": {
+              "unit": { "type": "string", "description": "Path to unit test file" },
+              "component": { "type": "string", "description": "Path to component test file" },
+              "integration": { "type": "string", "description": "Path to integration test file" },
+              "e2e": { "type": "string", "description": "Path to e2e test file" }
+            }
+          },
+          "edits_requested": {
+            "type": "integer",
+            "description": "How many times user requested edits before approving",
+            "default": 0
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "test_suite": {
+      "type": "object",
+      "required": ["status", "coverage"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["not_run", "passing", "failing"],
+          "default": "not_run"
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "lines": { "type": "number" },
+            "functions": { "type": "number" },
+            "branches": { "type": "number" },
+            "statements": { "type": "number" }
+          }
+        },
+        "failing_tests": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of failing test files if status is failing"
+        }
+      }
+    },
+    "files_generated": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Complete list of all files written to /repo/ during Phase 4"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Issues or gaps discovered during build or alpha. Phase 5 inherits these."
+    },
+    "alpha": {
+      "type": "object",
+      "description": "Alpha Phase results — local confidence gate before GitHub push",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["not_run", "passed", "failed", "in_progress"],
+          "default": "not_run"
+        },
+        "seed_data_generated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether a supabase/seed.sql was generated for alpha testing"
+        },
+        "blockers_found": {
+          "type": "integer",
+          "default": 0,
+          "description": "Number of blockers found during alpha testing"
+        },
+        "blockers_fixed": {
+          "type": "integer",
+          "default": 0
+        },
+        "non_blockers_carried_to_phase5": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Minor issues found in alpha that are deferred to Phase 5 fix loop"
+        },
+        "push_script_generated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether scripts/push-to-github.sh was generated"
+        },
+        "report_path": {
+          "type": "string",
+          "default": "/docs/alpha/alpha-report.json"
+        }
+      }
+    }
+  }
+}

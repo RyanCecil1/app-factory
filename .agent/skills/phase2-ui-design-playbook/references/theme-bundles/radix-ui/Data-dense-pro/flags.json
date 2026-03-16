@@ -1,0 +1,129 @@
+{
+  "$schema": "data-dense-pro-flags/v1",
+  "bundle": "Data Dense Pro",
+  "version": "1.0",
+  "description": "Allowed variation flags. Anything NOT listed here is forbidden. Configure before passing to any design or screen-gen agent.",
+
+  "flags": {
+
+    "navStyle": {
+      "type": "enum",
+      "options": ["sidebar", "topbar"],
+      "default": "sidebar",
+      "description": "Primary navigation. 'sidebar' = 220px fixed left rail. 'topbar' = 48px horizontal bar."
+    },
+
+    "tableDensity": {
+      "type": "enum",
+      "options": ["comfortable", "compact", "ultracompact"],
+      "default": "compact",
+      "description": "Row height for all data tables. comfortable=40px, compact=28px, ultracompact=22px."
+    },
+
+    "cardStyle": {
+      "type": "enum",
+      "options": ["outlined", "elevated", "flush"],
+      "default": "outlined",
+      "description": "Card treatment. 'flush' = no border, no shadow — use for tables that sit inside a card shell."
+    },
+
+    "buttonStyle": {
+      "type": "enum",
+      "options": ["filled", "outlined"],
+      "default": "filled",
+      "description": "Primary CTA button treatment."
+    },
+
+    "sidebarCollapsible": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether sidebar can collapse to icon rail. Default false for Data Dense — sidebar stays visible."
+    },
+
+    "pageHeaderDivider": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show border-b under page header."
+    },
+
+    "tableStriped": {
+      "type": "boolean",
+      "default": true,
+      "description": "Alternating row backgrounds for readability. Default TRUE for dense data tables."
+    },
+
+    "inlineEditing": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable click-to-edit on table cells. When true, cells activate h-8 Input on click."
+    },
+
+    "columnResizing": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow drag-to-resize column widths."
+    },
+
+    "stickyTableHeader": {
+      "type": "boolean",
+      "default": true,
+      "description": "Freeze table header row while body scrolls."
+    },
+
+    "editPattern": {
+      "type": "enum",
+      "options": ["slide-over", "modal", "inline"],
+      "default": "slide-over",
+      "description": "How record editing is presented. 'slide-over' = right panel. 'modal' = centered dialog. 'inline' = row expands."
+    },
+
+    "tableExport": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show export button in table toolbar."
+    },
+
+    "columnVisibilityToggle": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show column visibility toggle in table toolbar."
+    },
+
+    "colorMode": {
+      "type": "enum",
+      "options": ["light", "dark", "system"],
+      "default": "light",
+      "description": "Theme color mode."
+    },
+
+    "chartType": {
+      "type": "enum",
+      "options": ["line", "bar", "area"],
+      "default": "bar",
+      "description": "Default chart type for data widgets. Bar preferred for enterprise comparison charts."
+    },
+
+    "kpiCardCount": {
+      "type": "enum",
+      "options": ["4", "5", "6"],
+      "default": "5",
+      "description": "Number of KPI stat cards in the dashboard header row."
+    }
+
+  },
+
+  "locked": [
+    "All CSS variable values in theme.css",
+    "Border radius (var(--radius) = 0.25rem / 4px — no overrides)",
+    "Typography: IBM Plex Sans + IBM Plex Mono only",
+    "Button heights (32px default, 28px ghost)",
+    "Input heights (32px)",
+    "Icon library (Lucide outline, 16px default, stroke 1.5)",
+    "Animation max duration (150ms)",
+    "Table font-size floor (text-xs = 12px minimum)",
+    "Max content width (1440px)",
+    "Spacing scale (Tailwind defaults only)"
+  ],
+
+  "instructions_for_agents": "Before generating any screen, output a config block confirming your flag values: { navStyle, tableDensity, cardStyle, editPattern, tableStriped, inlineEditing }. This bundle is desktop-first — do not add mobile-only patterns unless explicitly requested. Data tables are the primary component: always apply the full toolbar + header + pagination chrome. If a design decision is not covered by a flag, consult bundle.rules.md. Output a WARNING comment rather than guessing."
+}

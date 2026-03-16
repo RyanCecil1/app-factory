@@ -1,0 +1,95 @@
+{
+  "bundle": "chakra-pwa",
+  "library": "chakra-ui",
+  "version": "2.x",
+  "colorMode": "both",
+  "defaultColorMode": "system",
+
+  "locked": [
+    {
+      "token": "minimum tap target",
+      "value": "44px height on all interactive elements",
+      "locked_reason": "WCAG 2.5.5 + Apple HIG requirement. Touch targets below 44px are accessibility failures."
+    },
+    {
+      "token": "minimum font size",
+      "value": "12px",
+      "locked_reason": "PWA apps run on small mobile viewports. Text below 12px is unreadable on mobile."
+    },
+    {
+      "token": "safe area tokens",
+      "value": "env(safe-area-inset-*) always used",
+      "locked_reason": "Required for notch/home-indicator devices. Hardcoded values break on newer iPhones."
+    },
+    {
+      "token": "primary color",
+      "value": "#0B64D6 (enterprise blue)",
+      "locked_reason": "Enterprise brand identity. Never replaced with consumer/pastel alternatives."
+    },
+    {
+      "token": "overscroll behavior",
+      "value": "overscroll-behavior: none on body",
+      "locked_reason": "Prevents browser bounce/pull-to-refresh on PWA shell level. Required for native feel."
+    }
+  ],
+
+  "flags": {
+    "darkMode": {
+      "default": "system",
+      "description": "Follows OS preference. User can override via settings toggle.",
+      "implementation": "useColorMode() + stored preference in localStorage"
+    },
+    "pullToRefresh": {
+      "default": false,
+      "description": "Enable gesture-based pull-to-refresh on main scroll containers.",
+      "implementation": "@use-gesture/react or custom touchstart/touchmove handler"
+    },
+    "offlineBanner": {
+      "default": true,
+      "description": "Show amber banner when navigator.onLine is false.",
+      "implementation": "window.addEventListener('online'/'offline') + React state"
+    },
+    "swipeActions": {
+      "default": false,
+      "description": "Enable swipe-left/right actions on list items (mobile only).",
+      "implementation": "@use-gesture/react. Expose archive/delete actions on swipe."
+    },
+    "fabVisible": {
+      "default": true,
+      "description": "Show floating action button on mobile and tablet. Hidden on desktop lg+."
+    },
+    "toastPosition": {
+      "default": "top",
+      "options": ["top", "top-right"],
+      "description": "Mobile: top. Desktop: top-right. Use useBreakpointValue to switch.",
+      "implementation": "const toastPos = useBreakpointValue({ base: 'top', lg: 'top-right' })"
+    },
+    "bottomNavLabels": {
+      "default": true,
+      "description": "Show text labels under bottom nav icons. false = icons only."
+    }
+  },
+
+  "agent_instructions": {
+    "imports": [
+      "import { extendTheme, ChakraProvider } from '@chakra-ui/react'",
+      "import { useBreakpointValue } from '@chakra-ui/media-query'"
+    ],
+    "colorScheme": "Always colorScheme='brand'. Never 'blue'.",
+    "shell": "ALWAYS implement three-shell responsive pattern. Use useBreakpointValue for shell selection.",
+    "touchTargets": "EVERY interactive element: minH='44px'. Check buttons, nav items, icon buttons, list items.",
+    "safeArea": "Apply safe-area tokens to: header paddingTop, bottom-nav paddingBottom, FAB bottom position.",
+    "fonts": "Google Fonts: Plus Jakarta Sans (400,500,600,700). Set as body, heading, and default.",
+    "radius": "borderRadius='md' (8px) default. 'xl' (16px) for bottom sheets and full-screen modals.",
+    "forms": "Modal size='full' on mobile base. size='lg' on md+. Bottom Drawer for quick actions.",
+    "tables": "Mobile: Card list. Desktop (lg+): Table. Use display show/hide to switch — render both.",
+    "fab": "Fixed position. bottom=var(--pwa-fab-bottom). Hide on lg+ with display={{ lg: 'none' }}.",
+    "toasts": "useToast position via useBreakpointValue: base='top', lg='top-right'.",
+    "zIndex": "Chakra semantic tokens only. Never raw numbers."
+  },
+
+  "themeObjectReference": {
+    "description": "Paste into extendTheme() config",
+    "code": "const theme = extendTheme({\n  config: {\n    initialColorMode: 'system',\n    useSystemColorMode: true,\n  },\n  colors: {\n    brand: {\n      50:  '#e6effd',\n      100: '#c0d5fa',\n      200: '#91b6f7',\n      300: '#5c93f2',\n      400: '#2f78ec',\n      500: '#0B64D6',\n      600: '#0958be',\n      700: '#074b9f',\n      800: '#053d80',\n      900: '#032a58',\n    },\n  },\n  fonts: {\n    body:    \"'Plus Jakarta Sans', system-ui, sans-serif\",\n    heading: \"'Plus Jakarta Sans', system-ui, sans-serif\",\n    mono:    \"'JetBrains Mono', monospace\",\n  },\n  fontSizes: {\n    xs:  '12px',\n    sm:  '13px',\n    md:  '15px',\n    lg:  '17px',\n    xl:  '19px',\n    '2xl': '22px',\n  },\n  radii: {\n    sm:   '4px',\n    md:   '8px',\n    lg:   '12px',\n    xl:   '16px',\n    '2xl': '20px',\n    full: '9999px',\n  },\n  shadows: {\n    xs: '0 1px 2px rgba(0,0,0,0.05)',\n    sm: '0 2px 6px rgba(0,0,0,0.08)',\n    md: '0 4px 14px rgba(0,0,0,0.10)',\n    lg: '0 8px 24px rgba(0,0,0,0.12)',\n  },\n  components: {\n    Button: {\n      defaultProps: { colorScheme: 'brand' },\n      baseStyle: {\n        minH: '44px',\n        fontWeight: '500',\n      },\n    },\n    IconButton: {\n      baseStyle: {\n        minH: '44px',\n        minW: '44px',\n      },\n    },\n    Input: {\n      defaultProps: { size: 'md' },\n      baseStyle: { field: { minH: '44px' } },\n    },\n    Select: {\n      defaultProps: { size: 'md' },\n      baseStyle: { field: { minH: '44px' } },\n    },\n    Modal: {\n      baseStyle: {\n        dialog: { borderRadius: { base: 'none', md: 'xl' } },\n      },\n    },\n    Drawer: {\n      baseStyle: {\n        dialog: {\n          _isBottom: { borderTopRadius: 'xl' },\n        },\n      },\n    },\n    Table: {\n      defaultProps: { size: 'md' },\n    },\n  },\n})"
+  }
+}

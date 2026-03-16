@@ -1,0 +1,66 @@
+{
+  "_description": "This is the Phase 2 → Phase 3 handoff contract. Phase 3 validates that phase2_handoff.json matches this schema before running. If phase2_handoff.json is missing required fields or has approved: false, Phase 3 stops immediately.",
+
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase2Handoff",
+  "type": "object",
+  "required": [
+    "approved",
+    "project_id",
+    "theme_bundle",
+    "screen_specs",
+    "sitemap",
+    "component_map"
+  ],
+  "properties": {
+    "approved": {
+      "type": "boolean",
+      "description": "Must be true for Phase 3 to run. Set by Phase 2 agent on ARB approval."
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "theme_bundle": {
+      "type": "string",
+      "description": "Name of the chosen design bundle from Phase 2. e.g. 'calm-saas'"
+    },
+    "screen_specs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "List of screens produced by Phase 2. Phase 3 uses this to derive API endpoints.",
+      "items": {
+        "type": "object",
+        "required": ["screen_name", "purpose"],
+        "properties": {
+          "screen_name": { "type": "string" },
+          "purpose": { "type": "string", "description": "What the screen does in plain English" },
+          "components": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of UI components on this screen"
+          },
+          "data_needs": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "What data this screen needs to display. Phase 3 uses this to validate API coverage."
+          }
+        }
+      }
+    },
+    "sitemap": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Navigation structure. List of routes/pages."
+    },
+    "component_map": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of reusable UI components defined in Phase 2."
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Unresolved questions carried forward from Phase 2. Phase 3 inherits these."
+    }
+  }
+}

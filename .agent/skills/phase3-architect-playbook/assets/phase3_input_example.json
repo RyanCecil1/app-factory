@@ -1,0 +1,44 @@
+{
+  "_comment": "This is an EXAMPLE phase3_input.json for the RevisionX web pilot. Copy this file for each new project and fill in the project-specific values. The Phase 3 agent reads this file — it does NOT have hardcoded domain rules.",
+
+  "project_id": "revisionx",
+  "project_name": "RevisionX",
+  "mvp_scope": "web_pilot",
+
+  "stack": {
+    "frontend": "Next.js App Router",
+    "backend": "Supabase (Postgres + Auth + Storage)",
+    "deploy": "Vercel (frontend) + Supabase hosted (backend)"
+  },
+
+  "auth": {
+    "providers": ["email_password", "google", "apple"],
+    "password_reset": true,
+    "_note": "email_password is always required. google and apple are additive. Apple is required by App Store rules when going mobile."
+  },
+
+  "storage": {
+    "strategy": "private_signed_urls",
+    "provider": "Supabase Storage",
+    "_note": "All PDF files are stored in private buckets. Access is only via server-minted signed URLs after a DB permission check."
+  },
+
+  "content_model": {
+    "has_global_content": true,
+    "has_user_uploads": true,
+    "notes_attach_to": "file_level",
+    "_note": "notes_attach_to: file_level means notes and bookmarks attach to the QP or MS file, not the paper container."
+  },
+
+  "domain_rules": [
+    "Users choose a curriculum at onboarding: SHS or Cambridge. This selection is stored in their profile.",
+    "Curriculum controls which subjects and papers are visible to the user. A user with SHS curriculum cannot see Cambridge papers.",
+    "There are two types of content: Curated Global (is_global=true, read-only, managed by admins) and User Uploads (is_global=false, private to the owner by default).",
+    "Each paper has two associated files: a Question Paper (QP) and a Mark Scheme (MS). These are stored as paper_files.",
+    "Notes and bookmarks are attached to a paper_file (QP or MS), not to the parent paper container.",
+    "PDF files are NEVER publicly accessible. They must only be accessed via a signed URL minted by the server after checking the user's permission.",
+    "A user has permission to access a paper_file if: (a) the parent paper is_global=true AND the paper's curriculum matches the user's curriculum, OR (b) the user is the owner of the parent paper."
+  ],
+
+  "_usage_note": "To use this for a different app, create a new phase3_input.json with the new project's values. The Phase 3 skill reads this file and derives all architecture decisions from it. Never hardcode domain rules into the skill itself."
+}

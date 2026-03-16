@@ -1,0 +1,100 @@
+{
+  "theme": "mui-data-dense-pro",
+  "version": "1.0.0",
+  "description": "MUI v5 — Light, compact, enterprise-grade. IBM Plex Sans, 4px radius, dark-navy drawer.",
+  "baseTheme": "material-ui",
+  "muiVersion": ">=5.14.0",
+  "requiredPackages": [
+    "@mui/material",
+    "@mui/icons-material",
+    "@mui/x-data-grid",
+    "@mui/x-date-pickers",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+
+  "flags": {
+    "colorScheme": {
+      "default": "light",
+      "options": ["light", "dark", "system"],
+      "description": "Active color scheme."
+    },
+    "density": {
+      "default": "compact",
+      "options": ["compact", "standard"],
+      "description": "DataGrid and component density. compact=36px rows."
+    },
+    "drawerWidth": {
+      "default": 220,
+      "options": [200, 220, 240],
+      "description": "Sidebar drawer width in px."
+    },
+    "drawerCollapsible": {
+      "default": false,
+      "options": [true, false],
+      "description": "Allow drawer to collapse to 48px icon-rail on toggle."
+    },
+    "drawerStyle": {
+      "default": "dark-navy",
+      "options": ["dark-navy"],
+      "description": "Drawer always uses dark navy. Locked to dark-navy — do not change."
+    },
+    "tableZebra": {
+      "default": false,
+      "options": [true, false],
+      "description": "Alternating row background in DataGrid."
+    },
+    "tableVerticalLines": {
+      "default": false,
+      "options": [true, false],
+      "description": "Show column vertical dividers. MUI prop: showColumnVerticalBorder."
+    },
+    "cardVariant": {
+      "default": "outlined",
+      "options": ["outlined", "elevation1"],
+      "description": "Default Card/Paper variant. outlined=border, elevation1=shadow-1."
+    },
+    "buttonCase": {
+      "default": "sentence",
+      "options": ["sentence"],
+      "description": "Always sentence case. textTransform: none. Locked."
+    },
+    "filterBarPosition": {
+      "default": "above-grid",
+      "options": ["above-grid", "toolbar-inside-grid"],
+      "description": "above-grid=separate Paper above DataGrid. toolbar-inside-grid=GridToolbar component."
+    },
+    "metricTrend": {
+      "default": "text",
+      "options": ["text", "sparkline", "none"],
+      "description": "Trend display in metric cards."
+    }
+  },
+
+  "locked": [
+    "buttonCase",
+    "drawerStyle",
+    "fontFamily",
+    "borderRadius"
+  ],
+
+  "locked_reason": {
+    "buttonCase": "Sentence case is a data-dense UX requirement. Uppercase labels reduce scannability at density.",
+    "drawerStyle": "Dark-navy drawer is the visual anchor of this theme. It must remain dark in both color schemes.",
+    "fontFamily": "IBM Plex Sans is required for legibility at 13–14px density. Do not substitute Roboto.",
+    "borderRadius": "4px radius is the enterprise identity token of this theme."
+  },
+
+  "agent_instructions": {
+    "general": "Always read bundle.rules.md and layout.rules.md before generating UI.",
+    "density": "All components default to size=small or density=compact. Never use size=large in data-dense contexts.",
+    "buttons": "Always add disableElevation to contained buttons. textTransform: none globally.",
+    "tables": "Use @mui/x-data-grid, density=compact. No HTML <table>. Set explicit height on Paper wrapper.",
+    "drawer": "Drawer always dark navy (#1E2636). Never apply MUI color themes to the Drawer background.",
+    "cards": "Default variant=outlined, elevation=0. Override CardContent padding to p:2 always.",
+    "forms": "All TextFields: variant=outlined, size=small, fullWidth. Provide label prop always.",
+    "spacing": "Use spacing={2} on Grid containers. Use sx={{ mb: 2 }} between sections.",
+    "dialogs": "maxWidth=sm for standard forms. Always include close IconButton in DialogTitle.",
+    "charts": "Use --chart-1 through --chart-5 CSS vars for chart colors. No pie charts."
+  }
+}

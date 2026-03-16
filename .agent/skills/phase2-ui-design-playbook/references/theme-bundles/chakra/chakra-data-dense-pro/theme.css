@@ -1,0 +1,108 @@
+/* ============================================================
+   CHAKRA UI — DATA DENSE PRO THEME
+   Light + dark. Corporate enterprise. 4px radius. IBM Plex Sans.
+   ============================================================ */
+
+:root {
+  /* --- Brand palette ---------------------------------------- */
+  --ddp-color-primary-50:  #e8eef9;
+  --ddp-color-primary-100: #c4d3f2;
+  --ddp-color-primary-200: #90aee7;
+  --ddp-color-primary-300: #5c89dc;
+  --ddp-color-primary-400: #336cd4;
+  --ddp-color-primary-500: #1350C4;  /* corporate blue */
+  --ddp-color-primary-600: #1147b0;
+  --ddp-color-primary-700: #0e3c96;
+  --ddp-color-primary-800: #0b327d;
+  --ddp-color-primary-900: #082255;
+
+  /* --- Neutrals --------------------------------------------- */
+  --ddp-color-gray-50:  #f5f6f8;
+  --ddp-color-gray-100: #eaedf2;
+  --ddp-color-gray-200: #d4d9e3;
+  --ddp-color-gray-300: #b0b8c9;
+  --ddp-color-gray-400: #8894aa;
+  --ddp-color-gray-500: #616e86;
+  --ddp-color-gray-600: #455168;
+  --ddp-color-gray-700: #2f3b52;
+  --ddp-color-gray-800: #1e2838;
+  --ddp-color-gray-900: #111820;
+
+  /* --- Semantic surface ------------------------------------- */
+  --ddp-bg:             #f5f6f8;
+  --ddp-surface:        #ffffff;
+  --ddp-sidebar-bg:     #1E2636;   /* dark navy — LOCKED */
+  --ddp-sidebar-fg:     #c8d0e0;
+  --ddp-sidebar-active: #ffffff;
+  --ddp-sidebar-border: #151d2b;
+
+  /* --- Typography ------------------------------------------- */
+  --ddp-font-body:      'IBM Plex Sans', system-ui, sans-serif;
+  --ddp-font-heading:   'IBM Plex Sans', system-ui, sans-serif;
+  --ddp-font-mono:      'IBM Plex Mono', 'Fira Code', monospace;
+  --ddp-font-size-base: 13px;
+  --ddp-line-height:    1.4;
+
+  /* --- Radius (enterprise tight) --------------------------- */
+  --ddp-radius-none: 0px;
+  --ddp-radius-sm:   2px;
+  --ddp-radius-md:   4px;   /* default — LOCKED */
+  --ddp-radius-lg:   6px;
+  --ddp-radius-xl:   8px;
+  --ddp-radius-full: 9999px;
+
+  /* --- Shadows (neutral, no tint) -------------------------- */
+  --ddp-shadow-xs: 0 1px 2px rgba(0,0,0,0.06);
+  --ddp-shadow-sm: 0 1px 4px rgba(0,0,0,0.08);
+  --ddp-shadow-md: 0 2px 8px rgba(0,0,0,0.10);
+  --ddp-shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
+
+  /* --- Spacing (tight/dense) ------------------------------- */
+  --ddp-space-1: 4px;
+  --ddp-space-2: 8px;
+  --ddp-space-3: 12px;
+  --ddp-space-4: 16px;
+  --ddp-space-5: 20px;
+  --ddp-space-6: 24px;
+  --ddp-space-8: 32px;
+
+  /* --- Toolbar / AppBar ------------------------------------ */
+  --ddp-toolbar-height: 48px;
+
+  /* --- Table row heights ----------------------------------- */
+  --ddp-row-compact:  36px;
+  --ddp-row-standard: 44px;
+  --ddp-row-relaxed:  56px;
+
+  /* --- Transitions ----------------------------------------- */
+  --ddp-transition-fast:   80ms ease;
+  --ddp-transition-normal: 150ms ease;
+
+  /* --- Z-index scale --------------------------------------- */
+  --ddp-z-sidebar:  100;
+  --ddp-z-header:   200;
+  --ddp-z-overlay:  300;
+  --ddp-z-modal:    400;
+  --ddp-z-toast:    500;
+  --ddp-z-tooltip:  600;
+}
+
+/* Dark mode -------------------------------------------------- */
+[data-theme="dark"] {
+  --ddp-bg:      #111820;
+  --ddp-surface: #1a2233;
+
+  --ddp-color-gray-50:  #111820;
+  --ddp-color-gray-100: #1a2233;
+  --ddp-color-gray-200: #242e42;
+  --ddp-color-gray-300: #2f3b52;
+  --ddp-color-gray-400: #445168;
+  --ddp-color-gray-500: #616e86;
+  --ddp-color-gray-600: #8894aa;
+  --ddp-color-gray-700: #b0b8c9;
+  --ddp-color-gray-800: #d4d9e3;
+  --ddp-color-gray-900: #eaedf2;
+
+  /* Sidebar stays dark navy in both modes — LOCKED */
+  --ddp-sidebar-bg: #1E2636;
+}

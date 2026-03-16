@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase5Output",
+  "description": "QA and release log for Phase 5. Written incrementally. approved: true gates Phase 6 (Post-Launch Ops).",
+  "type": "object",
+  "required": [
+    "version", "project_id", "approved",
+    "staging_url", "production_url",
+    "qa_results", "fixes_applied",
+    "release", "monitoring_confirmed", "open_questions"
+  ],
+  "properties": {
+    "version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "approved": {
+      "type": "boolean",
+      "description": "Set true only after GO LIVE confirmed and monitoring live. Gates Phase 6.",
+      "default": false
+    },
+    "staging_url": { "type": "string" },
+    "production_url": { "type": "string", "default": "" },
+    "qa_results": {
+      "type": "object",
+      "properties": {
+        "automated_status": {
+          "type": "string",
+          "enum": ["pass", "warn", "fail", "pending"]
+        },
+        "manual_status": {
+          "type": "string",
+          "enum": ["pass", "fail", "pending"]
+        },
+        "lighthouse_scores": {
+          "type": "object",
+          "properties": {
+            "performance_mobile": { "type": "number" },
+            "accessibility": { "type": "number" },
+            "best_practices": { "type": "number" },
+            "seo": { "type": "number" }
+          }
+        },
+        "test_coverage": {
+          "type": "object",
+          "properties": {
+            "lines": { "type": "number" },
+            "functions": { "type": "number" },
+            "branches": { "type": "number" },
+            "statements": { "type": "number" }
+          }
+        },
+        "security_headers_pass": { "type": "boolean" },
+        "rls_verified": { "type": "boolean" },
+        "screens_passed": { "type": "integer" },
+        "screens_failed": { "type": "integer" }
+      }
+    },
+    "fixes_applied": {
+      "type": "array",
+      "description": "In-scope fixes made during Phase 5 fix loop",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue": { "type": "string" },
+          "fix_description": { "type": "string" },
+          "files_changed": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "properties": {
+        "deploy_target": { "type": "string" },
+        "staging_deploy_date": { "type": "string" },
+        "production_deploy_date": { "type": "string" },
+        "go_live_checklist_approved": { "type": "boolean", "default": false },
+        "rollback_plan_written": { "type": "boolean", "default": false },
+        "runbook_written": { "type": "boolean", "default": false }
+      }
+    },
+    "monitoring_confirmed": {
+      "type": "boolean",
+      "description": "Set true when user confirms MONITORING CONFIRMED. Required before Phase 6.",
+      "default": false
+    },
+    "accepted_known_issues": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Out-of-scope issues the user chose to accept for launch"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Unresolved items. Phase 6 inherits these for post-launch backlog."
+    }
+  }
+}

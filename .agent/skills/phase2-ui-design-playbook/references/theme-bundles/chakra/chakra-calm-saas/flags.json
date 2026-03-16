@@ -1,0 +1,94 @@
+{
+  "bundle": "chakra-calm-saas",
+  "library": "chakra-ui",
+  "version": "2.x",
+  "colorMode": "both",
+  "defaultColorMode": "light",
+
+  "locked": [
+    {
+      "token": "primary color",
+      "value": "#5C6BC0",
+      "locked_reason": "Soft indigo is the brand identity. Never replace with default Chakra blue."
+    },
+    {
+      "token": "shadow style",
+      "value": "primary-tinted rgba(92,107,192,...)",
+      "locked_reason": "Tinted shadows are a unique identity marker of Calm SaaS. Gray shadows break brand warmth."
+    },
+    {
+      "token": "button shadow",
+      "value": "retained (not none)",
+      "locked_reason": "This is the only theme where buttons keep their shadow. It is intentional and identity-defining."
+    },
+    {
+      "token": "sidebar background",
+      "value": "#ffffff (light)",
+      "locked_reason": "Calm SaaS uses a light sidebar. Never invert to dark."
+    },
+    {
+      "token": "table density",
+      "value": "md or sm only (xs forbidden)",
+      "locked_reason": "Compact xs density conflicts with the generous, calm brand aesthetic."
+    },
+    {
+      "token": "container max width",
+      "value": "1200px (container.xl)",
+      "locked_reason": "Content should never stretch beyond 1200px. Wider layouts feel sparse and uncalm."
+    },
+    {
+      "token": "font family",
+      "value": "DM Sans (body) + Nunito (heading)",
+      "locked_reason": "Typeface pairing defines calm, friendly tone. Do not substitute."
+    }
+  ],
+
+  "flags": {
+    "darkMode": {
+      "default": false,
+      "description": "Enable dark color mode via ColorModeProvider",
+      "implementation": "useColorMode() hook + IconButton toggle in header"
+    },
+    "sidebarCollapsible": {
+      "default": true,
+      "description": "Sidebar collapses to Drawer on md and below"
+    },
+    "tableZebra": {
+      "default": false,
+      "description": "Alternating row background on Table. variant='striped' in Chakra."
+    },
+    "cardShadow": {
+      "default": true,
+      "description": "Primary-tinted card shadow. Set false to use border-only card style.",
+      "locked_if_false": false
+    },
+    "toastPosition": {
+      "default": "top-right",
+      "options": ["top-right", "top", "bottom-right"],
+      "description": "Position passed to useToast() calls"
+    },
+    "compactHeader": {
+      "default": false,
+      "description": "Reduce header height from 64px to 52px for denser layouts"
+    }
+  },
+
+  "agent_instructions": {
+    "imports": [
+      "import { extendTheme, ChakraProvider } from '@chakra-ui/react'",
+      "import { ColorModeProvider } from '@chakra-ui/color-mode'"
+    ],
+    "colorScheme": "Always use colorScheme='brand' for primary actions. Never colorScheme='blue'.",
+    "spacing": "Use generous spacing: pt={8} on pages, mb={10} between sections, p={6} on cards minimum.",
+    "shadows": "Always use tinted shadow variables. Never boxShadow='none' on cards or buttons.",
+    "tables": "Use Chakra Table size='md'. Forbidden: size='xs'. DataGrid is not required.",
+    "zIndex": "Always use Chakra semantic z-index tokens (zIndex='modal', 'toast', etc). Never raw numbers.",
+    "fonts": "Google Fonts import: DM Sans (300,400,500,600) and Nunito (400,600,700).",
+    "radius": "borderRadius='lg' on cards, borderRadius='xl' on modals, borderRadius='md' on buttons/inputs."
+  },
+
+  "themeObjectReference": {
+    "description": "Paste this into your theme file as the extendTheme() config",
+    "code": "const theme = extendTheme({\n  config: {\n    initialColorMode: 'light',\n    useSystemColorMode: false,\n  },\n  colors: {\n    brand: {\n      50:  '#eef0fb',\n      100: '#d5d9f5',\n      200: '#b3bbee',\n      300: '#8d99e5',\n      400: '#717fd9',\n      500: '#5C6BC0',\n      600: '#4f5cac',\n      700: '#404a8d',\n      800: '#323a6e',\n      900: '#232855',\n    },\n  },\n  fonts: {\n    body: \"'DM Sans', system-ui, sans-serif\",\n    heading: \"'Nunito', 'DM Sans', system-ui, sans-serif\",\n    mono: \"'JetBrains Mono', monospace\",\n  },\n  fontSizes: {\n    base: '15px',\n  },\n  radii: {\n    sm:  '6px',\n    md:  '10px',\n    lg:  '16px',\n    xl:  '20px',\n    '2xl': '24px',\n  },\n  shadows: {\n    sm: '0 1px 3px rgba(92,107,192,0.08)',\n    md: '0 4px 12px rgba(92,107,192,0.12), 0 2px 6px rgba(92,107,192,0.08)',\n    lg: '0 8px 24px rgba(92,107,192,0.15)',\n  },\n  components: {\n    Button: {\n      defaultProps: { colorScheme: 'brand' },\n      baseStyle: { fontWeight: '500', letterSpacing: '0' },\n    },\n    Card: {\n      baseStyle: {\n        container: { borderRadius: 'lg', boxShadow: '0 4px 12px rgba(92,107,192,0.12)' },\n      },\n    },\n    Modal: {\n      baseStyle: {\n        dialog: { borderRadius: 'xl' },\n      },\n    },\n    Divider: {\n      baseStyle: { borderColor: 'rgba(92,107,192,0.12)' },\n    },\n    Table: {\n      defaultProps: { size: 'md' },\n    },\n  },\n})"
+  }
+}
