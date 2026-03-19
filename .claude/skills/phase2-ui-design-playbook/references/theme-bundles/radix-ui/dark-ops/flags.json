@@ -1,0 +1,115 @@
+{
+  "$schema": "dark-ops-flags/v1",
+  "bundle": "Dark Ops",
+  "version": "1.0",
+  "description": "Allowed variation flags for Dark Ops bundle. This bundle is dark-first. The :root is dark. Light mode is opt-in only via colorMode flag.",
+
+  "flags": {
+
+    "navStyle": {
+      "type": "enum",
+      "options": ["sidebar", "topbar"],
+      "default": "sidebar",
+      "description": "Navigation pattern. 'sidebar' = 240px dark rail (recommended). 'topbar' = 56px seamless bar."
+    },
+
+    "tableDensity": {
+      "type": "enum",
+      "options": ["comfortable", "compact"],
+      "default": "compact",
+      "description": "Row height. comfortable=48px, compact=36px."
+    },
+
+    "cardStyle": {
+      "type": "enum",
+      "options": ["outlined", "elevated", "glow"],
+      "default": "outlined",
+      "description": "'glow' reserved for primary KPI/status card only. Max 1 glow card per screen."
+    },
+
+    "buttonStyle": {
+      "type": "enum",
+      "options": ["filled", "outlined"],
+      "default": "filled",
+      "description": "Primary CTA. 'filled' = electric cyan bg. 'outlined' = cyan border on transparent."
+    },
+
+    "buttonGlow": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable primary button hover glow: box-shadow 0 0 12px hsl(primary/0.4)."
+    },
+
+    "sidebarCollapsible": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow sidebar to collapse to 56px icon rail."
+    },
+
+    "statusBar": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show a full-width 32px system health / live status bar above content area."
+    },
+
+    "liveIndicators": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show animated breathing dot on live/streaming data widgets."
+    },
+
+    "pageHeaderDivider": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show border-b divider below page header."
+    },
+
+    "tableStriped": {
+      "type": "boolean",
+      "default": false,
+      "description": "Alternate row shading. On dark bg, subtle — use with caution."
+    },
+
+    "editPattern": {
+      "type": "enum",
+      "options": ["slide-over", "modal"],
+      "default": "slide-over",
+      "description": "How record editing is surfaced."
+    },
+
+    "terminalBlocks": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable terminal/log code block component. Adds JetBrains Mono rendering rules."
+    },
+
+    "chartType": {
+      "type": "enum",
+      "options": ["line", "bar", "area"],
+      "default": "line",
+      "description": "Default chart type. Line preferred for time-series monitoring."
+    },
+
+    "colorMode": {
+      "type": "enum",
+      "options": ["dark", "light"],
+      "default": "dark",
+      "description": "Dark Ops is dark-first. Light mode is available via .light class but not recommended."
+    }
+
+  },
+
+  "locked": [
+    "All CSS variable values in theme.css",
+    "Border radius (var(--radius) = 0.375rem / 6px)",
+    "Primary accent color: electric cyan hsl(191 100% 48%)",
+    "Typography: JetBrains Mono + Inter only",
+    "Icon library: Lucide outline only, stroke 1.5",
+    "Max simultaneous glow effects: 1 card + 1 button per screen",
+    "Animation max duration: 250ms",
+    "Backdrop opacity: bg-black/60 for overlays",
+    "Spacing scale: Tailwind defaults only"
+  ],
+
+  "instructions_for_agents": "This bundle is dark-first — :root IS the dark theme. Do not apply a .dark class; use :root values directly. Before generating any screen, output config: { navStyle, tableDensity, cardStyle, buttonGlow, statusBar, terminalBlocks }. The electric cyan primary is the only accent color allowed. All other colors must come from theme.css variables. If in doubt, consult bundle.rules.md. Output WARNING rather than guessing."
+}

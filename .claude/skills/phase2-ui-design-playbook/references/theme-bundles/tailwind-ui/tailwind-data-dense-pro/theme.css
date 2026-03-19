@@ -1,0 +1,59 @@
+/* ============================================================
+   TAILWIND UI — DATA DENSE PRO THEME
+   Enterprise. Light + dark. IBM Plex Sans. 4px radius.
+   Corporate blue. Dark navy sidebar (both modes). Tight density.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --color-brand-50:  #e8eef9;
+    --color-brand-100: #c4d3f2;
+    --color-brand-200: #90aee7;
+    --color-brand-300: #5c89dc;
+    --color-brand-400: #336cd4;
+    --color-brand-500: #1350C4;
+    --color-brand-600: #1147b0;
+    --color-brand-700: #0e3c96;
+    --color-brand-800: #0b327d;
+    --color-brand-900: #082255;
+
+    /* Sidebar stays dark in BOTH modes — LOCKED */
+    --color-sidebar:        #1E2636;
+    --color-sidebar-text:   #c8d0e0;
+    --color-sidebar-active: #ffffff;
+    --color-sidebar-border: #151d2b;
+
+    --color-surface:  #ffffff;
+    --color-bg:       #f5f6f8;
+  }
+
+  /* No dark overrides for sidebar — it's always dark navy */
+  [data-theme="dark"] {
+    --color-surface: #1a2233;
+    --color-bg:      #111820;
+  }
+
+  html {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    background-color: var(--color-bg);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+@layer utilities {
+  /* Compact row height helpers */
+  .row-compact  { height: 36px; }
+  .row-standard { height: 44px; }
+
+  /* Toolbar density */
+  .toolbar-dense { height: 48px; }
+}

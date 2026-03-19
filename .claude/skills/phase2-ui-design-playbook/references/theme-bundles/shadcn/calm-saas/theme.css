@@ -1,0 +1,111 @@
+/* ============================================================
+   CALM SAAS — Theme Bundle v1.0
+   Format: shadcn/ui CSS variables (HSL)
+   Usage: Paste into globals.css, wrap :root and .dark blocks
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* ── Core backgrounds ── */
+    --background:          210 20% 98%;   /* near-white with cool tint */
+    --foreground:          220 20% 12%;   /* deep navy-charcoal */
+
+    /* ── Card / surface ── */
+    --card:                0 0% 100%;
+    --card-foreground:     220 20% 12%;
+
+    /* ── Popover ── */
+    --popover:             0 0% 100%;
+    --popover-foreground:  220 20% 12%;
+
+    /* ── Primary — soft teal-blue ── */
+    --primary:             210 65% 52%;
+    --primary-foreground:  0 0% 100%;
+
+    /* ── Secondary — warm stone ── */
+    --secondary:           210 14% 93%;
+    --secondary-foreground:220 20% 20%;
+
+    /* ── Muted ── */
+    --muted:               210 16% 94%;
+    --muted-foreground:    220 10% 48%;
+
+    /* ── Accent — pale sky ── */
+    --accent:              205 60% 94%;
+    --accent-foreground:   210 65% 38%;
+
+    /* ── Destructive ── */
+    --destructive:         0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* ── Borders & inputs ── */
+    --border:              210 16% 88%;
+    --input:               210 16% 88%;
+    --ring:                210 65% 52%;   /* matches primary */
+
+    /* ── Shape ── */
+    --radius:              0.5rem;        /* 8px — friendly, not bubbly */
+
+    /* ── Chart palette (5 slots) ── */
+    --chart-1:             210 65% 52%;
+    --chart-2:             168 55% 45%;
+    --chart-3:             245 55% 60%;
+    --chart-4:             35  75% 55%;
+    --chart-5:             0   65% 58%;
+
+    /* ── Sidebar (if used) ── */
+    --sidebar-background:  210 24% 96%;
+    --sidebar-foreground:  220 20% 18%;
+    --sidebar-border:      210 16% 88%;
+    --sidebar-accent:      205 60% 90%;
+    --sidebar-accent-foreground: 210 65% 38%;
+    --sidebar-primary:     210 65% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-ring:        210 65% 52%;
+  }
+
+  .dark {
+    --background:          222 28% 10%;
+    --foreground:          210 20% 92%;
+
+    --card:                222 26% 13%;
+    --card-foreground:     210 20% 92%;
+
+    --popover:             222 26% 13%;
+    --popover-foreground:  210 20% 92%;
+
+    --primary:             210 65% 58%;
+    --primary-foreground:  222 28% 10%;
+
+    --secondary:           222 22% 18%;
+    --secondary-foreground:210 16% 80%;
+
+    --muted:               222 22% 16%;
+    --muted-foreground:    210 12% 54%;
+
+    --accent:              210 30% 20%;
+    --accent-foreground:   210 65% 70%;
+
+    --destructive:         0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border:              222 22% 20%;
+    --input:               222 22% 20%;
+    --ring:                210 65% 58%;
+
+    --chart-1:             210 65% 60%;
+    --chart-2:             168 55% 50%;
+    --chart-3:             245 55% 65%;
+    --chart-4:             35  75% 60%;
+    --chart-5:             0   65% 62%;
+
+    --sidebar-background:  222 30% 8%;
+    --sidebar-foreground:  210 16% 82%;
+    --sidebar-border:      222 22% 18%;
+    --sidebar-accent:      210 30% 18%;
+    --sidebar-accent-foreground: 210 65% 68%;
+    --sidebar-primary:     210 65% 58%;
+    --sidebar-primary-foreground: 222 28% 10%;
+    --sidebar-ring:        210 65% 58%;
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "bundle": "tailwind-pwa",
+  "library": "tailwind-ui",
+  "version": "tailwindcss@3.x + tailwind-ui patterns",
+  "colorMode": "both",
+  "defaultColorMode": "system",
+
+  "locked": [
+    {
+      "token": "minimum tap target",
+      "value": "tap-target utility (min-h-[44px] min-w-[44px]) on all interactive elements",
+      "locked_reason": "WCAG 2.5.5 + Apple HIG. Touch targets below 44px are accessibility failures."
+    },
+    {
+      "token": "minimum font size",
+      "value": "text-xs (12px)",
+      "locked_reason": "PWA apps run on small mobile viewports. Nothing smaller than 12px."
+    },
+    {
+      "token": "safe area",
+      "value": "env(safe-area-inset-*) via CSS vars — always used",
+      "locked_reason": "Required for notch/home-indicator devices. Hardcoded values break on modern iPhones."
+    },
+    {
+      "token": "primary color",
+      "value": "#0B64D6 (brand-500)",
+      "locked_reason": "Enterprise blue brand identity."
+    },
+    {
+      "token": "overscroll behavior",
+      "value": "overscroll-behavior: none on body",
+      "locked_reason": "Prevents browser pull-to-refresh fighting app shell. Required for native-like PWA feel."
+    },
+    {
+      "token": "three-shell pattern",
+      "value": "mobile/tablet/desktop shells via base/md/lg breakpoints",
+      "locked_reason": "One-size-fits-all layout breaks on touch devices. The three-shell pattern is required."
+    }
+  ],
+
+  "flags": {
+    "darkMode": {
+      "default": "system",
+      "tailwindConfig": "darkMode: 'class'",
+      "implementation": "Match prefers-color-scheme on load. Allow user override. Persist in localStorage."
+    },
+    "pullToRefresh": {
+      "default": false,
+      "description": "Enable pull-to-refresh gesture on main scroll container.",
+      "implementation": "Apply pull-scroll class. Implement with @use-gesture/react or touchstart/touchmove."
+    },
+    "offlineBanner": {
+      "default": true,
+      "description": "Show offline-banner div when !navigator.onLine.",
+      "implementation": "window.addEventListener('online'/'offline') → toggle visibility class."
+    },
+    "swipeActions": {
+      "default": false,
+      "description": "Swipe-left to reveal archive/delete on list items.",
+      "implementation": "@use-gesture/react. Show action buttons on swipe threshold."
+    },
+    "fabVisible": {
+      "default": true,
+      "tailwindClass": "lg:hidden on FAB element"
+    },
+    "toastPosition": {
+      "default": "top-center mobile / top-right desktop",
+      "mobileClass": "fixed top-4 inset-x-4",
+      "desktopClass": "fixed top-4 right-4 max-w-sm"
+    },
+    "bottomNavLabels": {
+      "default": true,
+      "description": "Text labels below bottom nav icons. false = icons only (reduce to py-0 py-4)."
+    }
+  },
+
+  "agent_instructions": {
+    "critical": "Tailwind UI = utility class patterns. Apply classes directly to HTML/JSX. No theme object.",
+    "shell": "ALWAYS implement all three shells (mobile bottom-nav, tablet drawer, desktop sidebar). Breakpoints: base/md/lg.",
+    "touchTargets": "Add tap-target class to EVERY interactive element: buttons, links, nav items, icon buttons, list rows.",
+    "safeArea": "pt-safe on header. pb-safe on bottom nav. bottom-fab on FAB. Never hardcode pixel offsets.",
+    "darkMode": "darkMode: 'class' in config. Add/remove 'dark' from <html>. Respect prefers-color-scheme on init.",
+    "colors": "Always brand-* from config. Never Tailwind built-in blue.",
+    "radius": "rounded-lg (8px) on buttons/inputs/cards. sheet-radius for bottom sheets. rounded-full for FAB.",
+    "fonts": "font-sans = Plus Jakarta Sans from Google Fonts. Include weights 400,500,600,700.",
+    "tables": "Hidden on mobile (hidden lg:block). h-11 rows. Switch to card list (lg:hidden) on mobile.",
+    "fab": "Fixed bottom-fab right-4 z-[250]. lg:hidden. Minimum w-14 h-14.",
+    "headlessUI": "Use @headlessui/react for Dialog (forms), Disclosure, Transition. Style with Tailwind classes.",
+    "icons": "@heroicons/react — outline 24px for nav, solid 20px for action buttons.",
+    "bottomSheet": "Drawer placement=bottom equivalent: fixed inset-x-0 bottom-0 sheet-radius pb-safe z-[400].",
+    "noSkeleton": false,
+    "mobileCardToDesktopTable": "Render BOTH. Card list: lg:hidden. Table: hidden lg:block. Never only one."
+  },
+
+  "tailwindConfigReference": {
+    "description": "Add to tailwind.config.js",
+    "code": "module.exports = {\n  darkMode: 'class',\n  theme: {\n    extend: {\n      colors: {\n        brand: {\n          50:  '#e6effd',\n          100: '#c0d5fa',\n          200: '#91b6f7',\n          300: '#5c93f2',\n          400: '#2f78ec',\n          500: '#0B64D6',\n          600: '#0958be',\n          700: '#074b9f',\n          800: '#053d80',\n          900: '#032a58',\n        },\n      },\n      fontFamily: {\n        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],\n        mono: ['JetBrains Mono', 'monospace'],\n      },\n      fontSize: {\n        base: ['15px', { lineHeight: '1.55' }],\n      },\n      borderRadius: {\n        DEFAULT: '8px',\n        sm:   '4px',\n        md:   '8px',\n        lg:   '8px',\n        xl:   '12px',\n        '2xl': '16px',\n        full: '9999px',\n      },\n      spacing: {\n        'safe-top':    'env(safe-area-inset-top)',\n        'safe-bottom': 'env(safe-area-inset-bottom)',\n        'safe-left':   'env(safe-area-inset-left)',\n        'safe-right':  'env(safe-area-inset-right)',\n      },\n      zIndex: {\n        'nav':     '100',\n        'header':  '200',\n        'fab':     '250',\n        'overlay': '300',\n        'modal':   '400',\n        'toast':   '600',\n        'offline': '700',\n      },\n    },\n  },\n  plugins: [\n    // If using @tailwindcss/forms — helps with input normalization\n  ],\n}"
+  }
+}

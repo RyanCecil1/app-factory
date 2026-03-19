@@ -1,0 +1,82 @@
+{
+  "theme": "data-dense-pro",
+  "version": "1.0.0",
+  "description": "Light, compact, enterprise-grade SaaS theme. Smaller radius, tight grid.",
+
+  "flags": {
+    "navStyle": {
+      "default": "sidebar-dark",
+      "options": ["sidebar-dark", "sidebar-light", "topnav-only"],
+      "description": "Primary navigation layout."
+    },
+    "sidebarWidth": {
+      "default": "220",
+      "options": ["200", "220", "240"],
+      "description": "Expanded sidebar width in px."
+    },
+    "tableDensity": {
+      "default": "default",
+      "options": ["default", "compact", "relaxed"],
+      "description": "default=36px rows · compact=28px · relaxed=44px"
+    },
+    "tableZebra": {
+      "default": false,
+      "options": [true, false],
+      "description": "Alternating row background tint."
+    },
+    "tableVerticalLines": {
+      "default": false,
+      "options": [true, false],
+      "description": "Show vertical column dividers in tables."
+    },
+    "cardStyle": {
+      "default": "bordered",
+      "options": ["bordered", "flat"],
+      "description": "bordered=1px border · flat=background-only separation"
+    },
+    "buttonStyle": {
+      "default": "square",
+      "options": ["square", "pill"],
+      "description": "square=4px radius · pill=9999px radius"
+    },
+    "metricCardTrend": {
+      "default": "text",
+      "options": ["text", "sparkline", "none"],
+      "description": "How trend is shown on metric cards."
+    },
+    "chartGridLines": {
+      "default": "horizontal",
+      "options": ["horizontal", "both", "none"],
+      "description": "Grid line direction on charts."
+    },
+    "stickyFilterBar": {
+      "default": true,
+      "options": [true, false],
+      "description": "Stick filter bar below page header on scroll."
+    },
+    "colorScheme": {
+      "default": "light",
+      "options": ["light", "dark", "system"],
+      "description": "Active color scheme. Dark variant available."
+    }
+  },
+
+  "locked": [
+    "radius",
+    "fontFamily"
+  ],
+
+  "locked_reason": {
+    "radius": "Enterprise brand requires consistent 4px radius. Do not override.",
+    "fontFamily": "IBM Plex Sans / Geist is required for legibility at compact densities."
+  },
+
+  "agent_instructions": {
+    "general": "Always read bundle.rules.md and layout.rules.md before generating UI for this theme.",
+    "tables": "Default to tableDensity=compact for screens with more than 6 columns.",
+    "modals": "Use md (560px) modal for all create/edit forms unless the form has more than 8 fields.",
+    "charts": "Never use pie charts. Use donut with max 4 segments, or bar/line charts.",
+    "spacing": "Prefer gap-4 between sections, gap-3 within forms. Do not use gap-6 inside cards.",
+    "icons": "Always import from lucide-react at 14px inline, 16px standalone. strokeWidth={1.5}."
+  }
+}

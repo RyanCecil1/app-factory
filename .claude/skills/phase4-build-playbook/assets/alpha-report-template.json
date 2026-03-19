@@ -1,0 +1,111 @@
+{
+  "_description": "Alpha Phase report form. Pre-filled by the Phase 4 agent with core flows from discovery_pack.json and key screens from phase2_handoff.json. Fill in every status field and return to the agent.",
+  "_instructions": "Run the app locally (npm run dev) and test each item below. Fill status as: pass | fail | blocked | skip. Add notes for any fail or blocked item. Return the completed file to the agent.",
+  "_time_estimate": "10-15 minutes to complete",
+
+  "project_id": "[FROM_phase3_output]",
+  "test_date": "[FILL_IN]",
+  "tester": "[FILL_IN — your name]",
+  "local_url": "http://localhost:3000",
+
+  "section_1_local_run": {
+    "_description": "Objective checks — can the app actually start?",
+    "app_starts_without_errors": {
+      "status": "[pass|fail]",
+      "notes": ""
+    },
+    "no_critical_console_errors_on_launch": {
+      "status": "[pass|fail]",
+      "notes": ""
+    },
+    "database_connection_works": {
+      "status": "[pass|fail]",
+      "notes": ""
+    },
+    "env_vars_loading_correctly": {
+      "status": "[pass|fail]",
+      "notes": ""
+    },
+    "seed_data_loaded": {
+      "status": "[pass|fail|not_applicable]",
+      "notes": ""
+    }
+  },
+
+  "section_2_auth_flows": {
+    "_description": "Auth is the foundation — if these fail, nothing else can be tested",
+    "email_signup": {
+      "status": "[pass|fail|blocked]",
+      "steps_tested": "Visit /sign-up → fill email + password → submit",
+      "notes": ""
+    },
+    "email_signin": {
+      "status": "[pass|fail|blocked]",
+      "steps_tested": "Visit /sign-in → fill credentials → submit → lands on app",
+      "notes": ""
+    },
+    "password_reset": {
+      "status": "[pass|fail|blocked|skip]",
+      "steps_tested": "Click forgot password → enter email → check email → follow link",
+      "notes": ""
+    },
+    "signout": {
+      "status": "[pass|fail|blocked]",
+      "steps_tested": "Click sign out → redirected to sign-in page",
+      "notes": ""
+    },
+    "protected_route_redirect": {
+      "status": "[pass|fail|blocked]",
+      "steps_tested": "Sign out → try to visit /app directly → should redirect to /sign-in",
+      "notes": ""
+    }
+  },
+
+  "section_3_core_flows": {
+    "_description": "One entry per MVP must-have from discovery_pack.json. Agent pre-fills this list. Test the critical path only — not edge cases.",
+    "_agent_note": "Replace this array with actual core flows derived from discovery_pack.json → mvp_must_haves. One object per must-have feature. Keep steps_to_test as a plain-English walkthrough of the happy path.",
+    "flows": [
+      {
+        "feature": "[MVP_MUST_HAVE_1_FROM_DISCOVERY_PACK]",
+        "status": "[pass|fail|blocked|skip]",
+        "steps_to_test": "[Agent fills: plain English happy path steps]",
+        "result": "",
+        "notes": ""
+      },
+      {
+        "feature": "[MVP_MUST_HAVE_2_FROM_DISCOVERY_PACK]",
+        "status": "[pass|fail|blocked|skip]",
+        "steps_to_test": "[Agent fills: plain English happy path steps]",
+        "result": "",
+        "notes": ""
+      },
+      {
+        "feature": "[MVP_MUST_HAVE_3_FROM_DISCOVERY_PACK]",
+        "status": "[pass|fail|blocked|skip]",
+        "steps_to_test": "[Agent fills: plain English happy path steps]",
+        "result": "",
+        "notes": ""
+      }
+    ]
+  },
+
+  "section_4_blocker_log": {
+    "_description": "Anything that completely prevents testing or would embarrass you in front of a beta tester. Not style issues — blockers only.",
+    "_instructions": "List anything that completely blocks a flow. Leave empty if none.",
+    "blockers": [
+      {
+        "description": "",
+        "screen_or_flow_affected": "",
+        "error_message_if_any": "",
+        "severity": "[cannot_test_at_all | core_flow_broken | secondary_flow_broken]"
+      }
+    ]
+  },
+
+  "section_5_overall": {
+    "_description": "Your overall judgement on whether this is ready for beta testing",
+    "ready_for_beta": "[yes|no|yes_with_minor_issues]",
+    "confidence_level": "[high|medium|low]",
+    "general_notes": ""
+  }
+}

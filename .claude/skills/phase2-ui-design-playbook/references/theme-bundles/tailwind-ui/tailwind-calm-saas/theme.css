@@ -1,0 +1,82 @@
+/* ============================================================
+   TAILWIND UI — CALM SAAS THEME
+   Global CSS layer. Works alongside tailwind.config.js.
+   Import in your global CSS entry point.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* --- Brand (mapped to CSS vars for dynamic use) --------- */
+    --color-brand-50:  #eef0fb;
+    --color-brand-100: #d5d9f5;
+    --color-brand-200: #b3bbee;
+    --color-brand-300: #8d99e5;
+    --color-brand-400: #717fd9;
+    --color-brand-500: #5C6BC0;
+    --color-brand-600: #4f5cac;
+    --color-brand-700: #404a8d;
+    --color-brand-800: #323a6e;
+    --color-brand-900: #232855;
+
+    /* --- Surface -------------------------------------------- */
+    --color-surface:    #ffffff;
+    --color-bg:         #f7f8fc;
+    --color-sidebar:    #ffffff;
+    --color-sidebar-border: rgba(92,107,192,0.12);
+
+    /* --- Divider -------------------------------------------- */
+    --color-divider:    rgba(92,107,192,0.12);
+
+    /* --- Shadows (primary-tinted) — LOCKED ------------------ */
+    --shadow-sm: 0 1px 3px rgba(92,107,192,0.08);
+    --shadow-md: 0 4px 12px rgba(92,107,192,0.12), 0 2px 6px rgba(92,107,192,0.08);
+    --shadow-lg: 0 8px 24px rgba(92,107,192,0.15);
+    --shadow-card: var(--shadow-md);
+  }
+
+  [data-theme="dark"] {
+    --color-surface:    #232847;
+    --color-bg:         #181c2e;
+    --color-sidebar:    #1e2240;
+    --color-sidebar-border: rgba(92,107,192,0.18);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+  }
+
+  html {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    background-color: var(--color-bg);
+    color: theme('colors.gray.800');
+  }
+
+  [data-theme="dark"] html,
+  [data-theme="dark"] body {
+    color: theme('colors.gray.100');
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', 'DM Sans', system-ui, sans-serif;
+    line-height: 1.3;
+  }
+
+  hr {
+    border-color: var(--color-divider);
+  }
+}
+
+/* Tinted shadow utilities (extend Tailwind's shadow scale) --- */
+@layer utilities {
+  .shadow-brand-sm { box-shadow: var(--shadow-sm); }
+  .shadow-brand-md { box-shadow: var(--shadow-md); }
+  .shadow-brand-lg { box-shadow: var(--shadow-lg); }
+  .shadow-card     { box-shadow: var(--shadow-card); }
+
+  .divide-brand > * + * {
+    border-color: var(--color-divider);
+  }
+}

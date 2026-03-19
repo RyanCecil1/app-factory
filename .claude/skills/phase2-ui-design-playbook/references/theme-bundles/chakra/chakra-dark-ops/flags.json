@@ -1,0 +1,108 @@
+{
+  "bundle": "chakra-dark-ops",
+  "library": "chakra-ui",
+  "version": "2.x",
+  "colorMode": "dark-only",
+  "defaultColorMode": "dark",
+
+  "locked": [
+    {
+      "token": "color mode",
+      "value": "dark only",
+      "locked_reason": "Dark Ops has no light mode. Do not add a light scheme or color mode toggle under any circumstance."
+    },
+    {
+      "token": "primary font",
+      "value": "JetBrains Mono (all variants)",
+      "locked_reason": "Monospaced font is core to the operator/terminal aesthetic. Sans-serif would break identity."
+    },
+    {
+      "token": "primary color",
+      "value": "#00ffff (neon cyan)",
+      "locked_reason": "Neon cyan is the signal color. Softening it destroys the operator aesthetic."
+    },
+    {
+      "token": "border radius",
+      "value": "2px everywhere",
+      "locked_reason": "Near-zero radius is required for the terminal aesthetic. Rounded corners are forbidden."
+    },
+    {
+      "token": "button text case",
+      "value": "UPPERCASE",
+      "locked_reason": "Operator convention. All-caps on buttons and labels is an identity requirement."
+    },
+    {
+      "token": "status notation",
+      "value": "[BRACKET] format",
+      "locked_reason": "All status labels use bracket notation: [ONLINE], [ERROR], [LOADING...]. Cannot be changed."
+    },
+    {
+      "token": "loading component",
+      "value": "[LOADING...] text — no Skeleton",
+      "locked_reason": "Skeleton loaders are a consumer UI pattern. This is an operator interface."
+    },
+    {
+      "token": "sidebar background",
+      "value": "#0a0a0a (deepest black)",
+      "locked_reason": "Sidebar must be the darkest element. Identity anchor."
+    },
+    {
+      "token": "page background",
+      "value": "#0f0f0f",
+      "locked_reason": "Never lighten the background. Minimum darkness is an identity requirement."
+    },
+    {
+      "token": "toast position",
+      "value": "bottom-left",
+      "locked_reason": "Operator convention across all Dark Ops themes. Top-right is for consumer apps."
+    },
+    {
+      "token": "desktop only",
+      "value": "true",
+      "locked_reason": "No mobile layout exists for this theme. Viewport below 768px shows DESKTOP REQUIRED."
+    }
+  ],
+
+  "flags": {
+    "scanlinesEnabled": {
+      "default": false,
+      "description": "Adds CRT scanline overlay via .scanlines class on body. Opt-in visual effect."
+    },
+    "statusBarVisible": {
+      "default": true,
+      "description": "22px fixed status bar at bottom of viewport. Disable only for embed contexts."
+    },
+    "glowOnHover": {
+      "default": true,
+      "description": "Interactive elements (cards, buttons, nav items) glow cyan on hover."
+    },
+    "tableDensity": {
+      "default": "compact",
+      "options": ["compact"],
+      "description": "Only compact (sm) density allowed in Dark Ops."
+    }
+  },
+
+  "agent_instructions": {
+    "imports": [
+      "import { extendTheme, ChakraProvider } from '@chakra-ui/react'"
+    ],
+    "colorMode": "LOCKED to dark. Never import ColorModeToggle or add light mode support.",
+    "fonts": "ALL font references must be 'JetBrains Mono'. Import from Google Fonts.",
+    "colorScheme": "Primary: colorScheme='brand' (cyan). Error/destructive only: colorScheme='brandRed'.",
+    "text": "Status labels must use [BRACKET] notation. Loading states: [LOADING...] text, no Skeleton.",
+    "radius": "borderRadius='sm' (2px) everywhere. Never 'md', 'lg', 'xl', or 'full'.",
+    "buttons": "variant='outline' default. textTransform='uppercase'. letterSpacing='widest'. boxShadow='none'.",
+    "toasts": "useToast() with position='bottom-left'. Prefix all messages: [SUCCESS], [ERROR], [WARNING].",
+    "tables": "Chakra Table variant='unstyled', size='sm'. Manual dark styling. Header: uppercase cyan.",
+    "loading": "Replace ALL Skeleton with: <Text fontFamily='mono' color='cyan.400'>[LOADING...]</Text>",
+    "mobile": "Add desktop-only enforcement block. Display 'DESKTOP REQUIRED' overlay below md breakpoint.",
+    "statusBar": "Render fixed 22px status bar at bottom. Add paddingBottom='22px' to all content areas.",
+    "zIndex": "Chakra semantic tokens only. Status bar: use CSS var(--do-z-statusbar)."
+  },
+
+  "themeObjectReference": {
+    "description": "Paste into extendTheme() config — dark only, no light scheme",
+    "code": "const theme = extendTheme({\n  config: {\n    initialColorMode: 'dark',\n    useSystemColorMode: false,\n  },\n  colors: {\n    brand: {\n      50:  '#e0ffff',\n      100: '#b3ffff',\n      200: '#66ffff',\n      300: '#33ffff',\n      400: '#00ffff',\n      500: '#00ffff',\n      600: '#00cccc',\n      700: '#009999',\n      800: '#006666',\n      900: '#003333',\n    },\n    brandGreen: {\n      500: '#00ff00',\n      600: '#00cc00',\n    },\n    brandRed: {\n      500: '#ff3333',\n      600: '#cc0000',\n    },\n  },\n  fonts: {\n    body:    \"'JetBrains Mono', 'Fira Code', monospace\",\n    heading: \"'JetBrains Mono', monospace\",\n    mono:    \"'JetBrains Mono', monospace\",\n  },\n  fontSizes: {\n    xs: '11px',\n    sm: '12px',\n    md: '13px',\n    lg: '14px',\n    xl: '15px',\n  },\n  letterSpacings: {\n    normal:  '0.02em',\n    wide:    '0.05em',\n    wider:   '0.1em',\n    widest:  '0.2em',\n  },\n  radii: {\n    none: '0',\n    sm:   '2px',\n    md:   '2px',\n    lg:   '2px',\n    xl:   '2px',\n  },\n  shadows: {\n    outline: '0 0 0 2px #00ffff',\n    sm: 'none',\n    md: 'none',\n    lg: 'none',\n  },\n  styles: {\n    global: {\n      body: {\n        bg: '#0f0f0f',\n        color: '#e8e8e8',\n        fontFamily: \"'JetBrains Mono', monospace\",\n      },\n    },\n  },\n  components: {\n    Button: {\n      defaultProps: { variant: 'outline', colorScheme: 'brand' },\n      baseStyle: {\n        textTransform: 'uppercase',\n        letterSpacing: '0.1em',\n        borderRadius: 'sm',\n        boxShadow: 'none',\n        _focus: { boxShadow: 'none' },\n      },\n    },\n    Modal: {\n      baseStyle: {\n        dialog: {\n          bg: '#161616',\n          borderRadius: 'sm',\n          border: '1px solid #00ffff',\n          boxShadow: '0 0 20px rgba(0,255,255,0.3)',\n        },\n        overlay: { bg: 'rgba(0,0,0,0.85)' },\n      },\n    },\n    Table: {\n      defaultProps: { size: 'sm', variant: 'unstyled' },\n    },\n  },\n})"
+  }
+}

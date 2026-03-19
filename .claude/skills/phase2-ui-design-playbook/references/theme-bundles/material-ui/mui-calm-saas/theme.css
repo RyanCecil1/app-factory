@@ -1,0 +1,168 @@
+/* ============================================================
+   MATERIAL UI — CALM SAAS — theme.css
+   Light, clean, friendly. Generous whitespace, soft palette.
+   MUI v5 CSS Variables (CssVarsProvider) contract v1.0
+   ============================================================ */
+
+[data-mui-color-scheme="light"],
+:root {
+
+  /* ── Primary — soft indigo, not corporate ── */
+  --mui-palette-primary-main:           #5C6BC0;   /* indigo 400 — gentle */
+  --mui-palette-primary-light:          #8E99F3;
+  --mui-palette-primary-dark:           #26418F;
+  --mui-palette-primary-contrastText:   #FFFFFF;
+  --mui-palette-primary-50:             #EDE7F6;
+  --mui-palette-primary-100:            #D1C4E9;
+
+  /* ── Secondary — warm teal ── */
+  --mui-palette-secondary-main:         #26A69A;   /* teal 400 */
+  --mui-palette-secondary-light:        #64D8CB;
+  --mui-palette-secondary-dark:         #00766C;
+  --mui-palette-secondary-contrastText: #FFFFFF;
+
+  /* ── Semantic ── */
+  --mui-palette-error-main:             #EF5350;
+  --mui-palette-error-light:            #FF867C;
+  --mui-palette-error-dark:             #B61827;
+  --mui-palette-error-contrastText:     #FFFFFF;
+
+  --mui-palette-warning-main:           #FFA726;
+  --mui-palette-warning-light:          #FFD95B;
+  --mui-palette-warning-dark:           #C77800;
+  --mui-palette-warning-contrastText:   #FFFFFF;
+
+  --mui-palette-info-main:              #29B6F6;   /* light blue 400 */
+  --mui-palette-info-light:             #73E8FF;
+  --mui-palette-info-dark:              #0086C3;
+  --mui-palette-info-contrastText:      #FFFFFF;
+
+  --mui-palette-success-main:           #66BB6A;   /* green 400 — friendly */
+  --mui-palette-success-light:          #98EE99;
+  --mui-palette-success-dark:           #338A3E;
+  --mui-palette-success-contrastText:   #FFFFFF;
+
+  /* ── Background — warm off-white ── */
+  --mui-palette-background-default:     #F7F8FC;   /* very soft blue-tinted white */
+  --mui-palette-background-paper:       #FFFFFF;
+
+  /* ── Text — warm not harsh ── */
+  --mui-palette-text-primary:           rgba(33, 37, 60, 0.88);
+  --mui-palette-text-secondary:         rgba(33, 37, 60, 0.58);
+  --mui-palette-text-disabled:          rgba(33, 37, 60, 0.36);
+
+  /* ── Divider & Actions ── */
+  --mui-palette-divider:                rgba(92, 107, 192, 0.12);   /* tinted divider */
+  --mui-palette-action-active:          rgba(92, 107, 192, 0.54);
+  --mui-palette-action-hover:           rgba(92, 107, 192, 0.06);
+  --mui-palette-action-selected:        rgba(92, 107, 192, 0.12);
+  --mui-palette-action-disabled:        rgba(33, 37, 60, 0.26);
+  --mui-palette-action-disabledBackground: rgba(33, 37, 60, 0.08);
+  --mui-palette-action-focus:           rgba(92, 107, 192, 0.14);
+
+  /* ── Shape — friendly rounded ── */
+  --mui-shape-borderRadius: 10px;
+
+  /* ── Elevation — airy, soft ── */
+  --mui-shadows-0:  none;
+  --mui-shadows-1:  0px 1px 4px rgba(92,107,192,0.10), 0px 1px 2px rgba(0,0,0,0.04);
+  --mui-shadows-2:  0px 2px 8px rgba(92,107,192,0.10), 0px 1px 4px rgba(0,0,0,0.04);
+  --mui-shadows-3:  0px 4px 12px rgba(92,107,192,0.12), 0px 2px 6px rgba(0,0,0,0.04);
+  --mui-shadows-4:  0px 6px 16px rgba(92,107,192,0.12), 0px 2px 8px rgba(0,0,0,0.04);
+  --mui-shadows-6:  0px 8px 20px rgba(92,107,192,0.14), 0px 3px 10px rgba(0,0,0,0.04);
+  --mui-shadows-8:  0px 10px 28px rgba(92,107,192,0.14), 0px 4px 14px rgba(0,0,0,0.06);
+  --mui-shadows-16: 0px 14px 36px rgba(92,107,192,0.16), 0px 6px 18px rgba(0,0,0,0.06);
+  --mui-shadows-24: 0px 20px 48px rgba(92,107,192,0.18), 0px 8px 24px rgba(0,0,0,0.08);
+
+  /* ── Typography ── */
+  --mui-typography-fontFamily:        "'DM Sans', 'Nunito', 'Helvetica', sans-serif";
+  --mui-typography-fontSize:          15px;
+  --mui-typography-fontWeightLight:   300;
+  --mui-typography-fontWeightRegular: 400;
+  --mui-typography-fontWeightMedium:  500;
+  --mui-typography-fontWeightBold:    600;
+
+  /* ── Spacing — 8px base, generous use ── */
+  --mui-spacing: 8px;
+
+  /* ── Sidebar / Drawer ── */
+  --drawer-bg:            #FFFFFF;
+  --drawer-text:          rgba(33,37,60,0.65);
+  --drawer-active-bg:     rgba(92,107,192,0.10);
+  --drawer-active-text:   #5C6BC0;
+  --drawer-active-bar:    #5C6BC0;
+  --drawer-section-label: rgba(33,37,60,0.40);
+  --drawer-border:        rgba(92,107,192,0.12);
+
+  /* ── Z-index ── */
+  --mui-zIndex-appBar:   1100;
+  --mui-zIndex-drawer:   1200;
+  --mui-zIndex-modal:    1300;
+  --mui-zIndex-snackbar: 1400;
+  --mui-zIndex-tooltip:  1500;
+
+  /* ── Chart palette — muted, friendly ── */
+  --chart-1: #5C6BC0;   /* indigo   */
+  --chart-2: #26A69A;   /* teal     */
+  --chart-3: #FFA726;   /* amber    */
+  --chart-4: #EC407A;   /* pink     */
+  --chart-5: #66BB6A;   /* green    */
+
+  /* ── Transitions ── */
+  --mui-transitions-easing-easeInOut:       cubic-bezier(0.4, 0, 0.2, 1);
+  --mui-transitions-duration-standard:      300ms;
+  --mui-transitions-duration-enteringScreen: 240ms;
+  --mui-transitions-duration-leavingScreen:  200ms;
+}
+
+[data-mui-color-scheme="dark"] {
+  --mui-palette-primary-main:           #9FA8DA;   /* indigo 200 */
+  --mui-palette-primary-light:          #D1D9FF;
+  --mui-palette-primary-dark:           #6F79A8;
+  --mui-palette-primary-contrastText:   rgba(0,0,0,0.87);
+
+  --mui-palette-secondary-main:         #80CBC4;   /* teal 200 */
+  --mui-palette-secondary-contrastText: rgba(0,0,0,0.87);
+
+  --mui-palette-error-main:    #EF9A9A;
+  --mui-palette-warning-main:  #FFCC80;
+  --mui-palette-info-main:     #81D4FA;
+  --mui-palette-success-main:  #A5D6A7;
+
+  --mui-palette-background-default: #16182A;
+  --mui-palette-background-paper:   #21243D;
+
+  --mui-palette-text-primary:   rgba(240,242,255,0.88);
+  --mui-palette-text-secondary: rgba(240,242,255,0.58);
+  --mui-palette-text-disabled:  rgba(240,242,255,0.36);
+
+  --mui-palette-divider:             rgba(159,168,218,0.14);
+  --mui-palette-action-hover:        rgba(159,168,218,0.08);
+  --mui-palette-action-selected:     rgba(159,168,218,0.16);
+  --mui-palette-action-disabledBackground: rgba(255,255,255,0.10);
+
+  --drawer-bg:            #21243D;
+  --drawer-text:          rgba(240,242,255,0.60);
+  --drawer-active-bg:     rgba(159,168,218,0.14);
+  --drawer-active-text:   #9FA8DA;
+  --drawer-active-bar:    #9FA8DA;
+  --drawer-section-label: rgba(240,242,255,0.35);
+  --drawer-border:        rgba(159,168,218,0.12);
+
+  --chart-1: #9FA8DA;
+  --chart-2: #80CBC4;
+  --chart-3: #FFCC80;
+  --chart-4: #F48FB1;
+  --chart-5: #A5D6A7;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--mui-palette-background-default);
+  color: var(--mui-palette-text-primary);
+  font-family: var(--mui-typography-fontFamily);
+  font-size: var(--mui-typography-fontSize);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}

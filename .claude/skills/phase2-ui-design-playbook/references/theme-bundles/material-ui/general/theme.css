@@ -1,0 +1,228 @@
+/* ============================================================
+   MATERIAL UI — theme.css
+   MUI v5 CSS Variables contract (CssVarsProvider / colorSchemes).
+   Material Design 3 inspired. Enterprise-ready light + dark.
+   Compatible with: @mui/material v5.14+ with CSS vars mode.
+   ============================================================
+
+   USAGE in your app root:
+   ─────────────────────────────────────────────────────────────
+   import { experimental_extendTheme as extendTheme,
+            Experimental_CssVarsProvider as CssVarsProvider }
+     from '@mui/material/styles';
+   const theme = extendTheme({ colorSchemes: { light: {...}, dark: {...} } });
+   <CssVarsProvider theme={theme}> ... </CssVarsProvider>
+
+   Then reference tokens as: var(--mui-palette-primary-main)
+   ─────────────────────────────────────────────────────────────
+*/
+
+/* ═══════════════════════════════════════════════════════════
+   LIGHT COLOR SCHEME
+   ═══════════════════════════════════════════════════════════ */
+[data-mui-color-scheme="light"],
+:root {
+
+  /* ── Primary ── */
+  --mui-palette-primary-main:           #1565C0;   /* deep blue 800 */
+  --mui-palette-primary-light:          #5E92F3;
+  --mui-palette-primary-dark:           #003c8f;
+  --mui-palette-primary-contrastText:   #ffffff;
+  --mui-palette-primary-50:             #E3F2FD;
+  --mui-palette-primary-100:            #BBDEFB;
+  --mui-palette-primary-200:            #90CAF9;
+
+  /* ── Secondary ── */
+  --mui-palette-secondary-main:         #546E7A;   /* blue-grey 600 */
+  --mui-palette-secondary-light:        #819CA9;
+  --mui-palette-secondary-dark:         #29434E;
+  --mui-palette-secondary-contrastText: #ffffff;
+
+  /* ── Error ── */
+  --mui-palette-error-main:             #C62828;
+  --mui-palette-error-light:            #FF5F52;
+  --mui-palette-error-dark:             #8E0000;
+  --mui-palette-error-contrastText:     #ffffff;
+
+  /* ── Warning ── */
+  --mui-palette-warning-main:           #EF6C00;
+  --mui-palette-warning-light:          #FF9D3F;
+  --mui-palette-warning-dark:           #B53D00;
+  --mui-palette-warning-contrastText:   #ffffff;
+
+  /* ── Info ── */
+  --mui-palette-info-main:              #0277BD;
+  --mui-palette-info-light:             #58A5F0;
+  --mui-palette-info-dark:              #004C8C;
+  --mui-palette-info-contrastText:      #ffffff;
+
+  /* ── Success ── */
+  --mui-palette-success-main:           #2E7D32;
+  --mui-palette-success-light:          #60AD5E;
+  --mui-palette-success-dark:           #005005;
+  --mui-palette-success-contrastText:   #ffffff;
+
+  /* ── Background ── */
+  --mui-palette-background-default:     #FAFAFA;
+  --mui-palette-background-paper:       #FFFFFF;
+
+  /* ── Text ── */
+  --mui-palette-text-primary:           rgba(0, 0, 0, 0.87);
+  --mui-palette-text-secondary:         rgba(0, 0, 0, 0.60);
+  --mui-palette-text-disabled:          rgba(0, 0, 0, 0.38);
+
+  /* ── Divider & Action ── */
+  --mui-palette-divider:                rgba(0, 0, 0, 0.12);
+  --mui-palette-action-active:          rgba(0, 0, 0, 0.54);
+  --mui-palette-action-hover:           rgba(0, 0, 0, 0.04);
+  --mui-palette-action-selected:        rgba(0, 0, 0, 0.08);
+  --mui-palette-action-disabled:        rgba(0, 0, 0, 0.26);
+  --mui-palette-action-disabledBackground: rgba(0, 0, 0, 0.12);
+  --mui-palette-action-focus:           rgba(0, 0, 0, 0.12);
+
+  /* ── Shape ── */
+  --mui-shape-borderRadius:             4px;         /* MUI default, override per variant */
+
+  /* ── Elevation shadows (0–24) ── */
+  --mui-shadows-0:   none;
+  --mui-shadows-1:   0px 2px 1px -1px rgba(0,0,0,0.20), 0px 1px 1px 0px rgba(0,0,0,0.14), 0px 1px 3px 0px rgba(0,0,0,0.12);
+  --mui-shadows-2:   0px 3px 1px -2px rgba(0,0,0,0.20), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12);
+  --mui-shadows-3:   0px 3px 3px -2px rgba(0,0,0,0.20), 0px 3px 4px 0px rgba(0,0,0,0.14), 0px 1px 8px 0px rgba(0,0,0,0.12);
+  --mui-shadows-4:   0px 2px 4px -1px rgba(0,0,0,0.20), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
+  --mui-shadows-6:   0px 3px 5px -1px rgba(0,0,0,0.20), 0px 6px 10px 0px rgba(0,0,0,0.14), 0px 1px 18px 0px rgba(0,0,0,0.12);
+  --mui-shadows-8:   0px 5px 5px -3px rgba(0,0,0,0.20), 0px 8px 10px 1px rgba(0,0,0,0.14), 0px 3px 14px 2px rgba(0,0,0,0.12);
+  --mui-shadows-16:  0px 8px 10px -5px rgba(0,0,0,0.20), 0px 16px 24px 2px rgba(0,0,0,0.14), 0px 6px 30px 5px rgba(0,0,0,0.12);
+  --mui-shadows-24:  0px 11px 15px -7px rgba(0,0,0,0.20), 0px 24px 38px 3px rgba(0,0,0,0.14), 0px 9px 46px 8px rgba(0,0,0,0.12);
+
+  /* ── Typography scale ── */
+  --mui-typography-fontFamily:          "'Roboto', 'Helvetica', 'Arial', sans-serif";
+  --mui-typography-fontSize:            14px;
+  --mui-typography-fontWeightLight:     300;
+  --mui-typography-fontWeightRegular:   400;
+  --mui-typography-fontWeightMedium:    500;
+  --mui-typography-fontWeightBold:      700;
+  --mui-typography-h1-fontSize:         6rem;
+  --mui-typography-h2-fontSize:         3.75rem;
+  --mui-typography-h3-fontSize:         3rem;
+  --mui-typography-h4-fontSize:         2.125rem;
+  --mui-typography-h5-fontSize:         1.5rem;
+  --mui-typography-h6-fontSize:         1.25rem;
+  --mui-typography-subtitle1-fontSize:  1rem;
+  --mui-typography-subtitle2-fontSize:  0.875rem;
+  --mui-typography-body1-fontSize:      1rem;
+  --mui-typography-body2-fontSize:      0.875rem;
+  --mui-typography-button-fontSize:     0.875rem;
+  --mui-typography-caption-fontSize:    0.75rem;
+  --mui-typography-overline-fontSize:   0.75rem;
+
+  /* ── Spacing base (8px) ── */
+  --mui-spacing:                        8px;
+
+  /* ── Z-index ── */
+  --mui-zIndex-mobileStepper:   1000;
+  --mui-zIndex-fab:             1050;
+  --mui-zIndex-speedDial:       1050;
+  --mui-zIndex-appBar:          1100;
+  --mui-zIndex-drawer:          1200;
+  --mui-zIndex-modal:           1300;
+  --mui-zIndex-snackbar:        1400;
+  --mui-zIndex-tooltip:         1500;
+
+  /* ── Transitions ── */
+  --mui-transitions-easing-easeInOut:   cubic-bezier(0.4, 0, 0.2, 1);
+  --mui-transitions-easing-easeOut:     cubic-bezier(0.0, 0, 0.2, 1);
+  --mui-transitions-easing-easeIn:      cubic-bezier(0.4, 0, 1, 1);
+  --mui-transitions-easing-sharp:       cubic-bezier(0.4, 0, 0.6, 1);
+  --mui-transitions-duration-shortest:  150ms;
+  --mui-transitions-duration-shorter:   200ms;
+  --mui-transitions-duration-short:     250ms;
+  --mui-transitions-duration-standard:  300ms;
+  --mui-transitions-duration-complex:   375ms;
+  --mui-transitions-duration-enteringScreen: 225ms;
+  --mui-transitions-duration-leavingScreen:  195ms;
+
+  /* ── Custom surface tones (MD3 influenced) ── */
+  --surface-variant:      #E3EAF4;
+  --on-surface-variant:   #44546A;
+  --surface-container:    #EDF2FA;
+  --surface-container-high: #E1E8F5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DARK COLOR SCHEME
+   ═══════════════════════════════════════════════════════════ */
+[data-mui-color-scheme="dark"] {
+
+  --mui-palette-primary-main:           #90CAF9;   /* blue 200 */
+  --mui-palette-primary-light:          #C3FDFF;
+  --mui-palette-primary-dark:           #5D99C6;
+  --mui-palette-primary-contrastText:   rgba(0, 0, 0, 0.87);
+
+  --mui-palette-secondary-main:         #B0BEC5;   /* blue-grey 200 */
+  --mui-palette-secondary-light:        #E2F1F8;
+  --mui-palette-secondary-dark:         #808E95;
+  --mui-palette-secondary-contrastText: rgba(0, 0, 0, 0.87);
+
+  --mui-palette-error-main:             #EF9A9A;
+  --mui-palette-error-light:            #FFCCCB;
+  --mui-palette-error-dark:             #BA6B6C;
+  --mui-palette-error-contrastText:     rgba(0, 0, 0, 0.87);
+
+  --mui-palette-warning-main:           #FFB74D;
+  --mui-palette-warning-light:          #FFE97D;
+  --mui-palette-warning-dark:           #C88719;
+  --mui-palette-warning-contrastText:   rgba(0, 0, 0, 0.87);
+
+  --mui-palette-info-main:              #81D4FA;
+  --mui-palette-info-light:             #B6FFFF;
+  --mui-palette-info-dark:              #4BA3C7;
+  --mui-palette-info-contrastText:      rgba(0, 0, 0, 0.87);
+
+  --mui-palette-success-main:           #A5D6A7;
+  --mui-palette-success-light:          #D7FFD9;
+  --mui-palette-success-dark:           #75A478;
+  --mui-palette-success-contrastText:   rgba(0, 0, 0, 0.87);
+
+  --mui-palette-background-default:     #121212;
+  --mui-palette-background-paper:       #1E1E1E;
+
+  --mui-palette-text-primary:           rgba(255, 255, 255, 0.87);
+  --mui-palette-text-secondary:         rgba(255, 255, 255, 0.60);
+  --mui-palette-text-disabled:          rgba(255, 255, 255, 0.38);
+
+  --mui-palette-divider:                rgba(255, 255, 255, 0.12);
+  --mui-palette-action-active:          rgba(255, 255, 255, 0.54);
+  --mui-palette-action-hover:           rgba(255, 255, 255, 0.08);
+  --mui-palette-action-selected:        rgba(255, 255, 255, 0.16);
+  --mui-palette-action-disabled:        rgba(255, 255, 255, 0.30);
+  --mui-palette-action-disabledBackground: rgba(255, 255, 255, 0.12);
+  --mui-palette-action-focus:           rgba(255, 255, 255, 0.12);
+
+  /* Dark elevation overlays (MUI adds white overlay per elevation level in dark mode) */
+  --mui-palette-overlay-1:  rgba(255, 255, 255, 0.05);
+  --mui-palette-overlay-2:  rgba(255, 255, 255, 0.07);
+  --mui-palette-overlay-3:  rgba(255, 255, 255, 0.08);
+  --mui-palette-overlay-4:  rgba(255, 255, 255, 0.09);
+  --mui-palette-overlay-6:  rgba(255, 255, 255, 0.11);
+  --mui-palette-overlay-8:  rgba(255, 255, 255, 0.12);
+  --mui-palette-overlay-16: rgba(255, 255, 255, 0.15);
+  --mui-palette-overlay-24: rgba(255, 255, 255, 0.16);
+
+  --surface-variant:        #2A3545;
+  --on-surface-variant:     #9DAFC5;
+  --surface-container:      #1A2333;
+  --surface-container-high: #1F2B3E;
+}
+
+/* ── Base reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--mui-palette-background-default);
+  color: var(--mui-palette-text-primary);
+  font-family: var(--mui-typography-fontFamily);
+  font-size: var(--mui-typography-fontSize);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

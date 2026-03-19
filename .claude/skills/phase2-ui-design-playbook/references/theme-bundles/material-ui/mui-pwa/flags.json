@@ -1,0 +1,106 @@
+{
+  "theme": "mui-pwa",
+  "version": "1.0.0",
+  "description": "MUI v5 — Touch-first, enterprise PWA. Plus Jakarta Sans, 8px radius, safe-area aware.",
+  "baseTheme": "material-ui",
+  "muiVersion": ">=5.14.0",
+  "requiredPackages": [
+    "@mui/material",
+    "@mui/icons-material",
+    "@mui/x-date-pickers",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+
+  "flags": {
+    "colorScheme": {
+      "default": "system",
+      "options": ["light", "dark", "system"],
+      "description": "Follows system preference. Both schemes are fully specified."
+    },
+    "bottomNavTabs": {
+      "default": 4,
+      "options": [3, 4, 5],
+      "description": "Number of BottomNavigation tabs. 5 = icon-only with active dot label."
+    },
+    "fabEnabled": {
+      "default": true,
+      "options": [true, false],
+      "description": "Show Fab for primary create action on mobile."
+    },
+    "fabVariant": {
+      "default": "circular",
+      "options": ["circular", "extended"],
+      "description": "circular=icon only · extended=icon + label text."
+    },
+    "mobileFormPattern": {
+      "default": "fullscreen-dialog",
+      "options": ["fullscreen-dialog", "bottom-sheet", "inline"],
+      "description": "fullscreen-dialog=Dialog fullScreen · bottom-sheet=Drawer anchor=bottom · inline=in-page."
+    },
+    "mobileListStyle": {
+      "default": "cards",
+      "options": ["cards", "list-items"],
+      "description": "cards=Card+CardActionArea per item · list-items=MUI List+ListItemButton."
+    },
+    "drawerWidthTablet": {
+      "default": 240,
+      "options": [220, 240, 260],
+      "description": "Drawer width on md+ breakpoints."
+    },
+    "drawerWidthDesktop": {
+      "default": 260,
+      "options": [240, 260, 280],
+      "description": "Drawer width on lg+ breakpoints."
+    },
+    "offlineBanner": {
+      "default": true,
+      "options": [true, false],
+      "description": "Show persistent offline Alert when network is unavailable."
+    },
+    "pullToRefresh": {
+      "default": true,
+      "options": [true, false],
+      "description": "Enable pull-to-refresh behavior on mobile content pages."
+    },
+    "metricCardColumns": {
+      "default": 2,
+      "options": [1, 2],
+      "description": "Metric card columns on xs breakpoint."
+    },
+    "filterChipsScrollable": {
+      "default": true,
+      "options": [true, false],
+      "description": "Horizontal scrolling filter chip row on mobile."
+    }
+  },
+
+  "locked": [
+    "tapTarget",
+    "fontSizeMin",
+    "safeAreaHandling",
+    "buttonCase"
+  ],
+
+  "locked_reason": {
+    "tapTarget": "44px minimum tap target is WCAG 2.5.5 and Apple HIG. Non-negotiable.",
+    "fontSizeMin": "0.8125rem (13px) is the minimum. Below this fails mobile readability.",
+    "safeAreaHandling": "env(safe-area-inset-*) must be applied to all fixed chrome. Required for notched devices.",
+    "buttonCase": "textTransform: none. Sentence case for PWA enterprise. Do not revert to uppercase."
+  },
+
+  "agent_instructions": {
+    "general": "Always read bundle.rules.md and layout.rules.md before generating UI.",
+    "responsive": "Build mobile view first. Use useMediaQuery(theme.breakpoints.down('md')) for shell switching.",
+    "buttons": "Mobile primary buttons: fullWidth, size=large, minHeight=52px. Never size=small for primary actions.",
+    "forms": "Mobile: fullScreen Dialog with MobileStepper, max 4 fields per step. Desktop: Dialog maxWidth=sm.",
+    "tables": "Never use DataGrid on xs/sm. Use Card list or ListItemButton list. DataGrid only on md+.",
+    "navigation": "BottomNavigation on xs/sm. Permanent Drawer on md+. Never use both simultaneously.",
+    "dialogs": "Add fullScreen on xs: fullScreen={useMediaQuery(theme.breakpoints.down('sm'))}.",
+    "loading": "Use Skeleton variant=rectangular matching element size. LinearProgress for page transitions.",
+    "offline": "Show Alert severity=warning variant=filled at top of content area. Include 'cached data' message.",
+    "safe_areas": "Always add pt: var(--safe-top) to fixed AppBar. Add pb: var(--safe-bottom) to fixed BottomNavigation.",
+    "fab": "Position: fixed bottom=calc(72px + var(--safe-bottom)) right=16. zIndex=60.",
+    "snackbar": "bottom-center on mobile, bottom-right on desktop. Never top position on mobile."
+  }
+}

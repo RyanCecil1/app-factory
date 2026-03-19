@@ -1,0 +1,172 @@
+{
+  "_description": "QA Report template. The Phase 5 agent pre-fills automated check results and generates the screen checklist from phase2_handoff.json. The user fills in the manual sections and returns it to the agent.",
+  "_instructions": "Fill in every 'status' field with: pass | fail | blocked. Add notes for any fail or blocked item. Return the completed file to the Phase 5 agent.",
+
+  "project_id": "[FILL_FROM_phase3_output]",
+  "staging_url": "[FILL_FROM_user_reply]",
+  "reviewed_by": "[FILL_IN]",
+  "review_date": "[FILL_IN]",
+
+  "automated_checks": {
+    "_note": "Pre-filled by agent from Step 3 results",
+    "test_suite": {
+      "status": "[pass|fail|warn]",
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "coverage_lines": 0,
+      "coverage_functions": 0,
+      "coverage_branches": 0,
+      "coverage_statements": 0,
+      "failing_tests": []
+    },
+    "dependency_audit": {
+      "status": "[pass|fail|warn]",
+      "critical_count": 0,
+      "high_count": 0,
+      "moderate_count": 0,
+      "vulnerabilities": []
+    },
+    "typescript": {
+      "status": "[pass|fail]",
+      "error_count": 0,
+      "errors": []
+    },
+    "lighthouse_mobile": {
+      "status": "[pass|fail|warn]",
+      "performance": 0,
+      "accessibility": 0,
+      "best_practices": 0,
+      "seo": 0,
+      "failures": []
+    },
+    "lighthouse_desktop": {
+      "status": "[pass|fail|warn]",
+      "performance": 0,
+      "accessibility": 0,
+      "best_practices": 0,
+      "seo": 0,
+      "failures": []
+    },
+    "security_headers": {
+      "status": "[pass|fail]",
+      "x_frame_options": "[present|missing]",
+      "x_content_type_options": "[present|missing]",
+      "referrer_policy": "[present|missing]",
+      "content_security_policy": "[present|missing]",
+      "strict_transport_security": "[present|missing]",
+      "missing_headers": []
+    },
+    "vulnerable_libraries": {
+      "status": "[pass|fail]",
+      "found": []
+    }
+  },
+
+  "manual_checks": {
+    "_note": "User fills in this section after testing the staging URL",
+
+    "auth_flows": {
+      "_instructions": "Test each auth flow on the staging URL",
+      "email_signup": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      },
+      "email_signin": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      },
+      "password_reset": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      },
+      "oauth_google": {
+        "status": "[pass|fail|blocked|not_applicable]",
+        "notes": ""
+      },
+      "oauth_apple": {
+        "status": "[pass|fail|blocked|not_applicable]",
+        "notes": ""
+      },
+      "signout": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      },
+      "redirect_when_unauthenticated": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      },
+      "redirect_when_authenticated_visiting_auth_page": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      }
+    },
+
+    "screens": {
+      "_instructions": "Generated from phase2_handoff.json screen_specs. Test each screen on the staging URL.",
+      "_template_note": "Agent replaces this array with actual screens from phase2_handoff.json",
+      "list": [
+        {
+          "screen_name": "[SCREEN_NAME_FROM_PHASE2]",
+          "purpose": "[SCREEN_PURPOSE_FROM_PHASE2]",
+          "status": "[pass|fail|blocked]",
+          "issues": [],
+          "screenshot_needed": false,
+          "notes": ""
+        }
+      ]
+    },
+
+    "rls_verification": {
+      "_instructions": "Log into two different test accounts to verify data isolation",
+      "user_a_cannot_see_user_b_data": {
+        "status": "[pass|fail|not_tested]",
+        "notes": ""
+      },
+      "user_b_cannot_modify_user_a_data": {
+        "status": "[pass|fail|not_tested]",
+        "notes": ""
+      },
+      "unauthenticated_api_returns_401": {
+        "status": "[pass|fail|not_tested]",
+        "notes": ""
+      },
+      "additional_rls_tests": []
+    },
+
+    "cross_cutting": {
+      "loading_states_display_correctly": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      },
+      "empty_states_display_correctly": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      },
+      "error_states_display_correctly": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      },
+      "mobile_viewport_looks_correct": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      },
+      "no_console_errors_on_any_screen": {
+        "status": "[pass|fail|blocked]",
+        "notes": ""
+      }
+    }
+  },
+
+  "summary": {
+    "_note": "Agent fills this in after analysing the completed form",
+    "total_checks": 0,
+    "passed": 0,
+    "warned": 0,
+    "failed": 0,
+    "blocked": 0,
+    "in_scope_fixes": [],
+    "out_of_scope_items": [],
+    "accepted_known_issues": [],
+    "overall_status": "[pass|fail|pending]"
+  }
+}

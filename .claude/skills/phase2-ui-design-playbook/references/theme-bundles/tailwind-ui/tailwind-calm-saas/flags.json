@@ -1,0 +1,88 @@
+{
+  "bundle": "tailwind-calm-saas",
+  "library": "tailwind-ui",
+  "version": "tailwindcss@3.x + tailwind-ui patterns",
+  "colorMode": "both",
+  "defaultColorMode": "light",
+
+  "locked": [
+    {
+      "token": "primary color",
+      "value": "#5C6BC0 (brand-500)",
+      "locked_reason": "Soft indigo is the identity. Never swap for Tailwind's default indigo or blue scales."
+    },
+    {
+      "token": "shadow style",
+      "value": "shadow-brand-* (primary-tinted)",
+      "locked_reason": "Tinted shadows are the unique Calm SaaS identity marker. Gray Tailwind shadows break warmth."
+    },
+    {
+      "token": "button shadow",
+      "value": "shadow-brand-sm retained",
+      "locked_reason": "Buttons keep their shadow. Only theme in suite where this is true."
+    },
+    {
+      "token": "sidebar background",
+      "value": "bg-white (light)",
+      "locked_reason": "Calm SaaS sidebar is always light. Never invert to dark."
+    },
+    {
+      "token": "border radius — cards",
+      "value": "rounded-2xl (16px)",
+      "locked_reason": "Large radius is core to calm, friendly brand feel."
+    },
+    {
+      "token": "divider color",
+      "value": "border-[var(--color-divider)] = rgba(92,107,192,0.12)",
+      "locked_reason": "Tinted divider. Never border-gray-200."
+    },
+    {
+      "token": "font families",
+      "value": "DM Sans (body) + Nunito (heading)",
+      "locked_reason": "Typeface pair defines calm, friendly tone."
+    }
+  ],
+
+  "flags": {
+    "darkMode": {
+      "default": false,
+      "tailwindConfig": "darkMode: 'class'",
+      "implementation": "Toggle 'dark' class on <html> element. Store preference in localStorage."
+    },
+    "sidebarCollapsible": {
+      "default": true,
+      "description": "Off-canvas sidebar on mobile/tablet (hidden lg:flex)"
+    },
+    "tableZebra": {
+      "default": false,
+      "tailwindClass": "even:bg-gray-50 dark:even:bg-gray-800/50 on <tr>"
+    },
+    "cardBorder": {
+      "default": false,
+      "description": "Add border to cards alongside shadow. border border-[var(--color-divider)]"
+    },
+    "toastPosition": {
+      "default": "top-right",
+      "tailwindClass": "fixed top-4 right-4 z-[500]"
+    }
+  },
+
+  "agent_instructions": {
+    "critical": "Tailwind UI is copy-paste patterns, not a component library. Apply utility classes directly to HTML/JSX.",
+    "darkMode": "Always add dark: variants. Config must have darkMode: 'class'.",
+    "colors": "Never use Tailwind's built-in indigo or blue for primary actions. Always use brand-* scale from config.",
+    "shadows": "Always shadow-brand-* (custom). Never shadow-sm, shadow-md (gray defaults).",
+    "radius": "rounded-2xl on cards, rounded-[20px] on modals, rounded-lg on buttons/inputs.",
+    "dividers": "border-[var(--color-divider)] always. Never border-gray-200.",
+    "fonts": "font-sans = DM Sans. font-heading = Nunito. Ensure both are in tailwind.config fontFamily.",
+    "spacing": "pt-8 on pages, mb-10 between sections, p-6 on cards minimum.",
+    "tables": "min row height h-11 (standard), h-9 (compact secondary). Never h-8.",
+    "headlessUI": "Use @headlessui/react for Dialog, Transition, Disclosure, Menu, Listbox components.",
+    "icons": "Use @heroicons/react. Always outline variant for nav, solid for filled actions."
+  },
+
+  "tailwindConfigReference": {
+    "description": "Add to tailwind.config.js — extend section",
+    "code": "module.exports = {\n  darkMode: 'class',\n  theme: {\n    extend: {\n      colors: {\n        brand: {\n          50:  '#eef0fb',\n          100: '#d5d9f5',\n          200: '#b3bbee',\n          300: '#8d99e5',\n          400: '#717fd9',\n          500: '#5C6BC0',\n          600: '#4f5cac',\n          700: '#404a8d',\n          800: '#323a6e',\n          900: '#232855',\n        },\n      },\n      fontFamily: {\n        sans:    ['DM Sans', 'system-ui', 'sans-serif'],\n        heading: ['Nunito', 'DM Sans', 'system-ui', 'sans-serif'],\n        mono:    ['JetBrains Mono', 'Fira Code', 'monospace'],\n      },\n      fontSize: {\n        base: ['15px', { lineHeight: '1.6' }],\n      },\n      borderRadius: {\n        'dialog': '20px',\n      },\n      boxShadow: {\n        'brand-sm': '0 1px 3px rgba(92,107,192,0.08)',\n        'brand-md': '0 4px 12px rgba(92,107,192,0.12), 0 2px 6px rgba(92,107,192,0.08)',\n        'brand-lg': '0 8px 24px rgba(92,107,192,0.15)',\n        'card':     '0 4px 12px rgba(92,107,192,0.12), 0 2px 6px rgba(92,107,192,0.08)',\n      },\n      zIndex: {\n        'sidebar': '100',\n        'header':  '200',\n        'overlay': '300',\n        'modal':   '400',\n        'toast':   '500',\n        'tooltip': '600',\n      },\n      maxWidth: {\n        'content': '72rem',\n      },\n    },\n  },\n  plugins: [],\n}"
+  }
+}

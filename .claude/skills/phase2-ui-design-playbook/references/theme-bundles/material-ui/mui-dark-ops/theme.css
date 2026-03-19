@@ -1,0 +1,173 @@
+/* ============================================================
+   MATERIAL UI — DARK OPS — theme.css
+   Dark, high-contrast, operator-grade.
+   MUI v5 CSS Variables (CssVarsProvider) contract v1.0
+   Dark mode ONLY — no light scheme.
+   ============================================================ */
+
+[data-mui-color-scheme="dark"],
+:root {
+
+  /* ── Primary — electric cyan ── */
+  --mui-palette-primary-main:           #00E5FF;   /* cyan A400 */
+  --mui-palette-primary-light:          #6EFFFF;
+  --mui-palette-primary-dark:           #00B2CC;
+  --mui-palette-primary-contrastText:   #000000;
+
+  /* ── Secondary — terminal green ── */
+  --mui-palette-secondary-main:         #00E676;   /* green A400 */
+  --mui-palette-secondary-light:        #66FFA6;
+  --mui-palette-secondary-dark:         #00B248;
+  --mui-palette-secondary-contrastText: #000000;
+
+  /* ── Error — hot red ── */
+  --mui-palette-error-main:             #FF1744;
+  --mui-palette-error-light:            #FF616F;
+  --mui-palette-error-dark:             #C4001D;
+  --mui-palette-error-contrastText:     #FFFFFF;
+
+  /* ── Warning ── */
+  --mui-palette-warning-main:           #FFAB00;
+  --mui-palette-warning-light:          #FFDD4B;
+  --mui-palette-warning-dark:           #C67C00;
+  --mui-palette-warning-contrastText:   #000000;
+
+  /* ── Info ── */
+  --mui-palette-info-main:              #00E5FF;
+  --mui-palette-info-light:             #6EFFFF;
+  --mui-palette-info-dark:              #00B2CC;
+  --mui-palette-info-contrastText:      #000000;
+
+  /* ── Success ── */
+  --mui-palette-success-main:           #00E676;
+  --mui-palette-success-light:          #66FFA6;
+  --mui-palette-success-dark:           #00B248;
+  --mui-palette-success-contrastText:   #000000;
+
+  /* ── Background — deep black ── */
+  --mui-palette-background-default:     #0A0A0A;
+  --mui-palette-background-paper:       #141414;
+
+  /* ── Text — high contrast ── */
+  --mui-palette-text-primary:           rgba(255, 255, 255, 0.92);
+  --mui-palette-text-secondary:         rgba(255, 255, 255, 0.55);
+  --mui-palette-text-disabled:          rgba(255, 255, 255, 0.30);
+
+  /* ── Divider — barely visible lines ── */
+  --mui-palette-divider:                rgba(255, 255, 255, 0.10);
+
+  /* ── Action states ── */
+  --mui-palette-action-active:          rgba(255, 255, 255, 0.60);
+  --mui-palette-action-hover:           rgba(0, 229, 255, 0.06);
+  --mui-palette-action-selected:        rgba(0, 229, 255, 0.12);
+  --mui-palette-action-disabled:        rgba(255, 255, 255, 0.26);
+  --mui-palette-action-disabledBackground: rgba(255, 255, 255, 0.08);
+  --mui-palette-action-focus:           rgba(0, 229, 255, 0.14);
+
+  /* ── Dark elevation overlays ── */
+  --mui-palette-overlay-1:  rgba(255, 255, 255, 0.04);
+  --mui-palette-overlay-2:  rgba(255, 255, 255, 0.06);
+  --mui-palette-overlay-4:  rgba(255, 255, 255, 0.08);
+  --mui-palette-overlay-8:  rgba(255, 255, 255, 0.10);
+  --mui-palette-overlay-16: rgba(255, 255, 255, 0.12);
+  --mui-palette-overlay-24: rgba(255, 255, 255, 0.14);
+
+  /* ── Drawer / Sidebar ── */
+  --drawer-bg:            #050505;
+  --drawer-text:          rgba(255,255,255,0.50);
+  --drawer-active-bg:     rgba(0, 229, 255, 0.08);
+  --drawer-active-text:   #00E5FF;
+  --drawer-active-bar:    #00E5FF;
+  --drawer-section-label: rgba(255,255,255,0.28);
+  --drawer-border:        rgba(255,255,255,0.08);
+
+  /* ── Neon glow helpers ── */
+  --glow-cyan:   0 0 8px rgba(0, 229, 255, 0.70);
+  --glow-green:  0 0 8px rgba(0, 230, 118, 0.70);
+  --glow-red:    0 0 8px rgba(255, 23, 68, 0.70);
+  --border-glow-cyan: 0 0 0 1px rgba(0,229,255,0.50), 0 0 12px rgba(0,229,255,0.15);
+
+  /* ── Shape — near-zero radius ── */
+  --mui-shape-borderRadius: 2px;
+
+  /* ── Elevation — flat in dark ops ── */
+  --mui-shadows-0:  none;
+  --mui-shadows-1:  0px 1px 3px rgba(0,0,0,0.60);
+  --mui-shadows-2:  0px 2px 6px rgba(0,0,0,0.60);
+  --mui-shadows-3:  0px 3px 8px rgba(0,0,0,0.60);
+  --mui-shadows-4:  0px 4px 12px rgba(0,0,0,0.60);
+  --mui-shadows-6:  0px 6px 16px rgba(0,0,0,0.60);
+  --mui-shadows-8:  0px 8px 20px rgba(0,0,0,0.60);
+  --mui-shadows-16: 0px 12px 28px rgba(0,0,0,0.70);
+  --mui-shadows-24: 0px 16px 40px rgba(0,0,0,0.80);
+
+  /* ── Typography — monospace operator ── */
+  --mui-typography-fontFamily:       "'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', monospace";
+  --mui-typography-fontSize:         14px;
+  --mui-typography-fontWeightLight:  300;
+  --mui-typography-fontWeightRegular: 400;
+  --mui-typography-fontWeightMedium: 500;
+  --mui-typography-fontWeightBold:   600;
+
+  /* ── Spacing ── */
+  --mui-spacing: 8px;
+
+  /* ── Z-index ── */
+  --mui-zIndex-appBar:   1100;
+  --mui-zIndex-drawer:   1200;
+  --mui-zIndex-modal:    1300;
+  --mui-zIndex-snackbar: 1400;
+  --mui-zIndex-tooltip:  1500;
+
+  /* ── Chart palette — neon ── */
+  --chart-1: #00E5FF;   /* cyan    */
+  --chart-2: #00E676;   /* green   */
+  --chart-3: #FFAB00;   /* amber   */
+  --chart-4: #D500F9;   /* purple  */
+  --chart-5: #FF1744;   /* red     */
+
+  /* ── Status colors (operator bracket notation) ── */
+  --status-ok:      #00E676;
+  --status-warn:    #FFAB00;
+  --status-crit:    #FF1744;
+  --status-offline: rgba(255,255,255,0.35);
+  --status-pend:    #00E5FF;
+
+  /* ── Transitions ── */
+  --mui-transitions-easing-easeInOut:       cubic-bezier(0.4, 0, 0.2, 1);
+  --mui-transitions-duration-standard:      200ms;
+  --mui-transitions-duration-enteringScreen: 175ms;
+  --mui-transitions-duration-leavingScreen:  150ms;
+}
+
+/* Dark Ops has no light mode — always force dark */
+:root { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--mui-palette-background-default);
+  color: var(--mui-palette-text-primary);
+  font-family: var(--mui-typography-fontFamily);
+  font-size: var(--mui-typography-fontSize);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scanlines opt-in ── */
+body.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Neon text glow utilities ── */
+.glow-cyan  { text-shadow: var(--glow-cyan); }
+.glow-green { text-shadow: var(--glow-green); }
+.glow-red   { text-shadow: var(--glow-red); }

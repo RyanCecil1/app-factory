@@ -1,0 +1,90 @@
+{
+  "$schema": "calm-saas-flags/v1",
+  "bundle": "Calm SaaS",
+  "version": "1.0",
+  "description": "Allowed variation flags. Any config NOT listed here is forbidden. Set one value per flag before passing the bundle to any design or screen-gen agent.",
+
+  "flags": {
+
+    "navStyle": {
+      "type": "enum",
+      "options": ["sidebar", "topbar"],
+      "default": "sidebar",
+      "description": "Primary navigation pattern. 'sidebar' = left rail (240px, collapsible). 'topbar' = horizontal bar (64px)."
+    },
+
+    "tableDensity": {
+      "type": "enum",
+      "options": ["comfortable", "compact"],
+      "default": "comfortable",
+      "description": "Row height and padding for all data tables. 'comfortable' = 52px rows. 'compact' = 36px rows."
+    },
+
+    "cardStyle": {
+      "type": "enum",
+      "options": ["outlined", "elevated"],
+      "default": "outlined",
+      "description": "Card border/shadow treatment. 'outlined' = 1px border, no shadow. 'elevated' = shadow-sm, no border."
+    },
+
+    "buttonStyle": {
+      "type": "enum",
+      "options": ["filled", "outlined"],
+      "default": "filled",
+      "description": "Primary CTA button treatment. 'filled' = solid bg-primary. 'outlined' = border-primary, transparent bg."
+    },
+
+    "sidebarCollapsible": {
+      "type": "boolean",
+      "default": true,
+      "description": "Only applies when navStyle='sidebar'. If true, sidebar can collapse to 64px icon rail. If false, sidebar is always full width."
+    },
+
+    "pageHeaderDivider": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show a border-b divider below the page header section."
+    },
+
+    "tableStriped": {
+      "type": "boolean",
+      "default": false,
+      "description": "Alternate row background on data tables (bg-muted/40 on odd rows)."
+    },
+
+    "inputSize": {
+      "type": "enum",
+      "options": ["default", "sm"],
+      "default": "default",
+      "description": "Form input height. 'default' = 44px (h-11). 'sm' = 36px (h-9). Applies to Input, Select. Does not affect Textarea."
+    },
+
+    "colorMode": {
+      "type": "enum",
+      "options": ["light", "dark", "system"],
+      "default": "light",
+      "description": "Theme color mode. 'system' respects OS preference via prefers-color-scheme."
+    },
+
+    "chartType": {
+      "type": "enum",
+      "options": ["line", "bar", "area"],
+      "default": "line",
+      "description": "Default chart type for time-series data widgets. Does not affect donut/pie charts."
+    }
+
+  },
+
+  "locked": [
+    "All CSS variable values in theme.css",
+    "All component dimensions (button heights, input heights, icon sizes)",
+    "Typography families and weights",
+    "Spacing scale (Tailwind defaults only)",
+    "Shadow levels (max shadow-lg)",
+    "Border radius (var(--radius) = 0.5rem, no overrides)",
+    "Icon library (Lucide outline only)",
+    "Breakpoints (Tailwind defaults)"
+  ],
+
+  "instructions_for_agents": "Before generating any screen or component, read this flags.json and confirm your configuration. Output a short config block at the top of your response like: { navStyle: 'sidebar', tableDensity: 'comfortable', cardStyle: 'outlined', buttonStyle: 'filled', ... }. Then generate. If a design decision is not covered by a flag, refer to bundle.rules.md and layout.rules.md. If still unclear, output a WARNING comment rather than guessing."
+}

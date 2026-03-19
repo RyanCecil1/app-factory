@@ -1,0 +1,106 @@
+/* ============================================================
+   TAILWIND UI — DARK OPS THEME
+   Dark only. Terminal/operator. JetBrains Mono. Neon accents.
+   2px radius. No light mode. Desktop only.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root,
+  :root[data-theme="dark"] {
+    --do-bg:           #0f0f0f;
+    --do-surface:      #161616;
+    --do-surface-2:    #1c1c1c;
+    --do-sidebar:      #0a0a0a;
+    --do-border:       #333333;
+
+    --do-cyan:         #00ffff;
+    --do-green:        #00ff00;
+    --do-red:          #ff3333;
+    --do-yellow:       #ffff00;
+    --do-text:         #e8e8e8;
+    --do-muted:        #666666;
+
+    --do-glow-cyan:  0 0 8px rgba(0,255,255,0.6), 0 0 20px rgba(0,255,255,0.3);
+    --do-glow-green: 0 0 8px rgba(0,255,0,0.6), 0 0 20px rgba(0,255,0,0.3);
+    --do-glow-red:   0 0 8px rgba(255,51,51,0.6), 0 0 20px rgba(255,51,51,0.3);
+  }
+
+  html {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    background-color: var(--do-bg);
+    color: var(--do-text);
+  }
+
+  /* Force dark at all times — no light mode */
+  html { color-scheme: dark; }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--do-cyan);
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+@layer utilities {
+  /* Neon glow utilities */
+  .glow-cyan  { box-shadow: var(--do-glow-cyan);  color: var(--do-cyan);  }
+  .glow-green { box-shadow: var(--do-glow-green); color: var(--do-green); }
+  .glow-red   { box-shadow: var(--do-glow-red);   color: var(--do-red);   }
+
+  .border-glow-cyan  { border: 1px solid var(--do-cyan);  box-shadow: var(--do-glow-cyan);  }
+  .border-glow-green { border: 1px solid var(--do-green); box-shadow: var(--do-glow-green); }
+
+  /* Blinking cursor for loading states */
+  .cursor-blink::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+    color: var(--do-cyan);
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  /* Scanline overlay */
+  .scanlines::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px, transparent 2px,
+      rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
+    );
+  }
+}
+
+/* Desktop-only gate */
+@media (max-width: 767px) {
+  body::before {
+    content: 'DESKTOP REQUIRED';
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f0f0f;
+    color: #00ffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    z-index: 99999;
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "theme": "pwa",
+  "version": "1.0.0",
+  "description": "Simple, light, enterprise progressive web app. Touch-first, accessible, cross-device.",
+
+  "flags": {
+    "colorScheme": {
+      "default": "system",
+      "options": ["light", "dark", "system"],
+      "description": "Follows system preference by default. Both light and dark fully implemented."
+    },
+    "navStyleMobile": {
+      "default": "bottom-tabs",
+      "options": ["bottom-tabs", "drawer", "top-tabs"],
+      "description": "Mobile navigation pattern. bottom-tabs recommended for 3-5 sections."
+    },
+    "tabCount": {
+      "default": 4,
+      "options": [3, 4, 5],
+      "description": "Number of bottom navigation tabs. 5 tabs hides labels (icon-only)."
+    },
+    "fabEnabled": {
+      "default": true,
+      "options": [true, false],
+      "description": "Show floating action button for primary create action on mobile."
+    },
+    "swipeActions": {
+      "default": false,
+      "options": [true, false],
+      "description": "Enable swipe-left/right on list items for quick actions."
+    },
+    "pullToRefresh": {
+      "default": true,
+      "options": [true, false],
+      "description": "Enable pull-to-refresh on scrollable content pages."
+    },
+    "offlineBanner": {
+      "default": true,
+      "options": [true, false],
+      "description": "Show persistent offline/connectivity banner when no network."
+    },
+    "cardStyle": {
+      "default": "bordered",
+      "options": ["bordered", "elevated", "flat"],
+      "description": "bordered=1px border · elevated=shadow · flat=background only"
+    },
+    "formPattern": {
+      "default": "wizard",
+      "options": ["wizard", "single-page", "inline"],
+      "description": "wizard=multi-step max 4 fields/step · single-page=scroll · inline=within list"
+    },
+    "desktopLayout": {
+      "default": "sidebar",
+      "options": ["sidebar", "topnav"],
+      "description": "Desktop navigation chrome. Sidebar is standard for enterprise tools."
+    },
+    "metricCardColumns": {
+      "default": 2,
+      "options": [1, 2],
+      "description": "Metric card grid columns on mobile. 2-col default, 1-col for wide metrics."
+    }
+  },
+
+  "locked": [
+    "tapTarget",
+    "fontSizeMin",
+    "safeAreaHandling"
+  ],
+
+  "locked_reason": {
+    "tapTarget": "44px minimum touch target is a WCAG 2.5.5 and Apple HIG requirement. Never override.",
+    "fontSizeMin": "12px minimum font size. Below this causes accessibility failures on mobile.",
+    "safeAreaHandling": "env(safe-area-inset-*) must always be applied to fixed top/bottom elements. Required for notched devices."
+  },
+
+  "agent_instructions": {
+    "general": "Always read bundle.rules.md and layout.rules.md before generating UI for this theme.",
+    "responsive": "Always build mobile view first. Desktop is the enhancement, not the baseline.",
+    "buttons": "All buttons are full-width on mobile (< md). Never use icon-only buttons as primary actions on mobile.",
+    "forms": "Use wizard pattern for forms with 5+ fields. Each step max 4 fields. Include step indicator.",
+    "tables": "Never render full data tables on mobile. Use card-list view (< md), switch to table (>= md).",
+    "navigation": "Bottom nav on mobile (bottom-tabs). Sidebar on tablet+. Never use both simultaneously.",
+    "loading": "Use shape-matching skeleton loaders. Never use spinner-only full-screen blocking states.",
+    "empty": "Always include a call-to-action in empty states. Empty ≠ broken.",
+    "offline": "Always handle offline state visibly. Show cached data with a banner, not an error screen.",
+    "icons": "strokeWidth={1.75} for all Lucide icons. Minimum 22px in nav, 20px in actions on mobile."
+  }
+}

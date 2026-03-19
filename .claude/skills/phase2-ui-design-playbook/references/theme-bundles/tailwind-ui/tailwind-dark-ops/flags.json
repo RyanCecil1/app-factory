@@ -1,0 +1,101 @@
+{
+  "bundle": "tailwind-dark-ops",
+  "library": "tailwind-ui",
+  "version": "tailwindcss@3.x + tailwind-ui patterns",
+  "colorMode": "dark-only",
+  "defaultColorMode": "dark",
+
+  "locked": [
+    {
+      "token": "color mode",
+      "value": "dark only — 'dark' class permanently on <html>",
+      "locked_reason": "No light mode exists. Never remove the dark class or add a light mode toggle."
+    },
+    {
+      "token": "all fonts",
+      "value": "JetBrains Mono (font-mono in config)",
+      "locked_reason": "Monospaced font is non-negotiable for operator aesthetic."
+    },
+    {
+      "token": "primary accent",
+      "value": "#00ffff (neon cyan)",
+      "locked_reason": "Full-saturation neon is core. Desaturated or pastel cyan breaks identity."
+    },
+    {
+      "token": "border radius",
+      "value": "rounded-[2px] everywhere",
+      "locked_reason": "Near-zero radius defines terminal aesthetic. rounded or higher is forbidden."
+    },
+    {
+      "token": "button text",
+      "value": "UPPERCASE + [BRACKET] notation for commands",
+      "locked_reason": "Operator convention. Lowercase breaks immersion."
+    },
+    {
+      "token": "loading states",
+      "value": "[LOADING...] text with cursor-blink, no Skeleton",
+      "locked_reason": "Skeleton is a consumer UI pattern. Operator interfaces use text indicators."
+    },
+    {
+      "token": "sidebar background",
+      "value": "bg-[#0a0a0a]",
+      "locked_reason": "Deepest black. Identity anchor."
+    },
+    {
+      "token": "page background",
+      "value": "bg-[#0f0f0f]",
+      "locked_reason": "Never lighter. Operator interfaces minimize light emission."
+    },
+    {
+      "token": "toast position",
+      "value": "fixed bottom-[28px] left-4",
+      "locked_reason": "Bottom-left is operator convention across all Dark Ops themes."
+    },
+    {
+      "token": "desktop only",
+      "value": "true — blocked below 768px",
+      "locked_reason": "No mobile layout. Viewport below md shows DESKTOP REQUIRED."
+    }
+  ],
+
+  "flags": {
+    "scanlinesEnabled": {
+      "default": false,
+      "description": "Add 'scanlines' class to <body> for CRT overlay effect.",
+      "implementation": "CSS @layer utilities — .scanlines::after pseudo-element"
+    },
+    "statusBarVisible": {
+      "default": true,
+      "description": "22px fixed status bar at bottom. Disable only in embedded contexts."
+    },
+    "glowOnHover": {
+      "default": true,
+      "description": "Interactive panels/cards apply glow-cyan on hover."
+    },
+    "clockVisible": {
+      "default": true,
+      "description": "UTC clock in status bar. Rendered via JS: setInterval updating #clock textContent."
+    }
+  },
+
+  "agent_instructions": {
+    "critical": "Tailwind UI = utility class patterns. No component library. Apply classes directly to HTML/JSX.",
+    "colorMode": "Add class='dark' to <html> permanently. Never provide light mode.",
+    "fonts": "font-sans, font-heading, font-mono all map to JetBrains Mono in config.",
+    "colors": "Use explicit hex values (#00ffff, #0f0f0f etc.) via arbitrary values or CSS vars. No Tailwind color names.",
+    "radius": "rounded-[2px] on everything. Remove all other border-radius.",
+    "shadows": "No box shadows. Use glow utilities (glow-cyan, glow-green, glow-red) for active/hover states.",
+    "buttons": "border border-[#00ffff] text-[#00ffff] uppercase tracking-[0.1em]. Default outline style.",
+    "loading": "Replace ALL Skeleton with: <span class='font-mono text-[#00ffff] cursor-blink'>[LOADING...]</span>",
+    "statusBar": "Fixed h-[22px] at bottom. z-[700]. All content areas need pb-[22px] or mb-[22px].",
+    "toasts": "Bottom-left: fixed bottom-[28px] left-4. Prefix: [SUCCESS], [ERROR], [WARNING].",
+    "headlessUI": "Use @headlessui/react for Dialog, Popover. Style entirely with dark ops classes.",
+    "icons": "@heroicons/react outline variant. Color: text-[#00ffff] or text-[#666666].",
+    "desktop": "Include md:hidden overlay with DESKTOP REQUIRED message in root layout."
+  },
+
+  "tailwindConfigReference": {
+    "description": "Add to tailwind.config.js",
+    "code": "module.exports = {\n  darkMode: 'class',\n  theme: {\n    extend: {\n      colors: {\n        // Use CSS vars for operator colors\n        operator: {\n          bg:      '#0f0f0f',\n          surface: '#161616',\n          sidebar: '#0a0a0a',\n          border:  '#333333',\n          cyan:    '#00ffff',\n          green:   '#00ff00',\n          red:     '#ff3333',\n          yellow:  '#ffff00',\n          text:    '#e8e8e8',\n          muted:   '#666666',\n        },\n      },\n      fontFamily: {\n        sans:    ['JetBrains Mono', 'Fira Code', 'monospace'],\n        mono:    ['JetBrains Mono', 'Fira Code', 'monospace'],\n        heading: ['JetBrains Mono', 'monospace'],\n      },\n      fontSize: {\n        base: ['13px', { lineHeight: '1.5', letterSpacing: '0.02em' }],\n      },\n      borderRadius: {\n        DEFAULT: '2px',\n        sm:  '2px',\n        md:  '2px',\n        lg:  '2px',\n        xl:  '2px',\n        full: '9999px',\n      },\n      boxShadow: {\n        'glow-cyan':  '0 0 8px rgba(0,255,255,0.6), 0 0 20px rgba(0,255,255,0.3)',\n        'glow-green': '0 0 8px rgba(0,255,0,0.6), 0 0 20px rgba(0,255,0,0.3)',\n        'glow-red':   '0 0 8px rgba(255,51,51,0.6), 0 0 20px rgba(255,51,51,0.3)',\n      },\n      zIndex: {\n        sidebar: '100',\n        header:  '200',\n        overlay: '300',\n        modal:   '400',\n        toast:   '500',\n        tooltip: '600',\n        statusbar: '700',\n      },\n    },\n  },\n}"
+  }
+}

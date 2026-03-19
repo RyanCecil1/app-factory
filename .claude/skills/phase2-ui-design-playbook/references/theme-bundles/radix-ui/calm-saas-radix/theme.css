@@ -1,0 +1,141 @@
+/* ============================================================
+   CALM SAAS — Radix UI Theme Bundle v1.0
+   Format: Radix Colors CSS primitives (P3 + sRGB fallbacks)
+   Base: @radix-ui/colors token system
+   Personality: Light, clean, friendly SaaS
+   Radius: 8px
+   
+   Install: npm install @radix-ui/colors
+   Import in globals.css:
+     @import '@radix-ui/colors/slate.css';
+     @import '@radix-ui/colors/blue.css';
+     @import '@radix-ui/colors/sky.css';
+     @import '@radix-ui/colors/red.css';
+     @import '@radix-ui/colors/green.css';
+     @import '@radix-ui/colors/amber.css';
+     @import '@radix-ui/colors/violet.css';
+     @import '@radix-ui/colors/slate-dark.css';
+     @import '@radix-ui/colors/blue-dark.css';
+     @import '@radix-ui/colors/sky-dark.css';
+     @import '@radix-ui/colors/red-dark.css';
+     @import '@radix-ui/colors/green-dark.css';
+     @import '@radix-ui/colors/amber-dark.css';
+     @import '@radix-ui/colors/violet-dark.css';
+   ============================================================ */
+
+/* ── Radix Color Scale Reference (used below)
+   Each scale has 12 steps:
+   1  = App background
+   2  = Subtle background
+   3  = UI element background (default)
+   4  = UI element background (hover)
+   5  = UI element background (active/selected)
+   6  = Subtle borders / separators
+   7  = UI element border (default)
+   8  = UI element border (hover)
+   9  = Solid backgrounds (buttons, badges)
+   10 = Solid background (hover)
+   11 = Low-contrast text
+   12 = High-contrast text
+   ── */
+
+:root {
+  /* ── Semantic mapping layer ── */
+
+  /* Background & surface */
+  --color-background:          var(--slate-1);
+  --color-background-subtle:   var(--slate-2);
+  --color-surface:             white;
+  --color-surface-raised:      var(--slate-1);
+  --color-overlay:             var(--slate-2);
+
+  /* Foreground / text */
+  --color-text:                var(--slate-12);
+  --color-text-secondary:      var(--slate-11);
+  --color-text-disabled:       var(--slate-8);
+  --color-text-on-accent:      white;
+
+  /* Borders */
+  --color-border:              var(--slate-6);
+  --color-border-hover:        var(--slate-8);
+  --color-border-focus:        var(--blue-8);
+
+  /* Primary (blue) */
+  --color-primary:             var(--blue-9);
+  --color-primary-hover:       var(--blue-10);
+  --color-primary-subtle:      var(--blue-3);
+  --color-primary-text:        var(--blue-11);
+
+  /* Accent (sky) */
+  --color-accent:              var(--sky-4);
+  --color-accent-hover:        var(--sky-5);
+  --color-accent-text:         var(--sky-11);
+
+  /* Status */
+  --color-success:             var(--green-9);
+  --color-success-subtle:      var(--green-3);
+  --color-success-text:        var(--green-11);
+
+  --color-warning:             var(--amber-9);
+  --color-warning-subtle:      var(--amber-3);
+  --color-warning-text:        var(--amber-11);
+
+  --color-danger:              var(--red-9);
+  --color-danger-subtle:       var(--red-3);
+  --color-danger-text:         var(--red-11);
+
+  --color-info:                var(--blue-9);
+  --color-info-subtle:         var(--blue-3);
+  --color-info-text:           var(--blue-11);
+
+  /* Interactive states (use with Radix UI primitives) */
+  --color-interactive-bg:              var(--slate-3);
+  --color-interactive-bg-hover:        var(--slate-4);
+  --color-interactive-bg-active:       var(--slate-5);
+  --color-interactive-bg-selected:     var(--blue-4);
+  --color-interactive-bg-selected-hover: var(--blue-5);
+
+  /* Focus ring */
+  --color-focus-ring:          var(--blue-8);
+  --focus-ring-width:          2px;
+  --focus-ring-offset:         2px;
+
+  /* ── Shape ── */
+  --radius-sm:                 0.25rem;   /* 4px — compact inner elements */
+  --radius:                    0.5rem;    /* 8px — default */
+  --radius-lg:                 0.75rem;   /* 12px — cards, modals */
+  --radius-full:               9999px;   /* pill — badges, switches */
+
+  /* ── Shadows (Radix-style, relative to scale) ── */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-4: 0 16px 40px rgba(0, 0, 0, 0.10), 0 4px 8px rgba(0, 0, 0, 0.05);
+
+  /* ── Typography ── */
+  --font-sans:   'Geist', 'DM Sans', system-ui, sans-serif;
+  --font-mono:   'Geist Mono', 'Fira Code', monospace;
+
+  /* ── Sizing constants ── */
+  --height-control-sm:  2rem;      /* 32px */
+  --height-control:     2.75rem;   /* 44px */
+  --height-control-lg:  3rem;      /* 48px */
+  --nav-sidebar-width:  240px;
+  --nav-topbar-height:  64px;
+  --content-max-width:  1280px;
+}
+
+/* ── Dark mode — Radix dark scales auto-loaded via imports ── */
+.dark {
+  /* Backgrounds flip to dark scale values (auto via @radix-ui/colors dark imports) */
+  --color-surface:             var(--slate-2);
+  --color-surface-raised:      var(--slate-3);
+  --color-overlay:             var(--slate-3);
+  --color-text-on-accent:      var(--slate-1);
+
+  /* Shadows deepen on dark */
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 2px 10px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-3: 0 8px 30px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-4: 0 16px 50px rgba(0, 0, 0, 0.6), 0 4px 10px rgba(0, 0, 0, 0.4);
+}

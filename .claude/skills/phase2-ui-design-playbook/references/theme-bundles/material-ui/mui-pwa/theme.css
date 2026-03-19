@@ -1,0 +1,176 @@
+/* ============================================================
+   MATERIAL UI — PWA — theme.css
+   Simple, light, enterprise Progressive Web App.
+   Touch-first, accessible, safe-area aware.
+   MUI v5 CSS Variables (CssVarsProvider) contract v1.0
+   ============================================================ */
+
+[data-mui-color-scheme="light"],
+:root {
+
+  /* ── Primary — enterprise trust blue ── */
+  --mui-palette-primary-main:           #0B64D6;
+  --mui-palette-primary-light:          #5A93FF;
+  --mui-palette-primary-dark:           #0039A5;
+  --mui-palette-primary-contrastText:   #FFFFFF;
+  --mui-palette-primary-50:             #E3EFFE;
+  --mui-palette-primary-100:            #BDD6FC;
+
+  /* ── Secondary ── */
+  --mui-palette-secondary-main:         #455A64;   /* blue-grey 700 */
+  --mui-palette-secondary-light:        #718792;
+  --mui-palette-secondary-dark:         #1C313A;
+  --mui-palette-secondary-contrastText: #FFFFFF;
+
+  /* ── Semantic colors ── */
+  --mui-palette-error-main:             #D32F2F;
+  --mui-palette-error-light:            #EF5350;
+  --mui-palette-error-dark:             #9A0007;
+  --mui-palette-error-contrastText:     #FFFFFF;
+
+  --mui-palette-warning-main:           #F57C00;
+  --mui-palette-warning-light:          #FFB74D;
+  --mui-palette-warning-dark:           #BB4D00;
+  --mui-palette-warning-contrastText:   #FFFFFF;
+
+  --mui-palette-info-main:              #0288D1;
+  --mui-palette-info-light:             #62BFFF;
+  --mui-palette-info-dark:              #005B9F;
+  --mui-palette-info-contrastText:      #FFFFFF;
+
+  --mui-palette-success-main:           #2E7D32;
+  --mui-palette-success-light:          #60AD5E;
+  --mui-palette-success-dark:           #005005;
+  --mui-palette-success-contrastText:   #FFFFFF;
+
+  /* ── Background ── */
+  --mui-palette-background-default:     #F5F7FA;
+  --mui-palette-background-paper:       #FFFFFF;
+
+  /* ── Text ── */
+  --mui-palette-text-primary:           rgba(27, 38, 59, 0.90);
+  --mui-palette-text-secondary:         rgba(27, 38, 59, 0.60);
+  --mui-palette-text-disabled:          rgba(27, 38, 59, 0.38);
+
+  /* ── Divider & Actions ── */
+  --mui-palette-divider:                rgba(0, 0, 0, 0.10);
+  --mui-palette-action-active:          rgba(0, 0, 0, 0.54);
+  --mui-palette-action-hover:           rgba(11, 100, 214, 0.05);
+  --mui-palette-action-selected:        rgba(11, 100, 214, 0.10);
+  --mui-palette-action-disabled:        rgba(0, 0, 0, 0.26);
+  --mui-palette-action-disabledBackground: rgba(0, 0, 0, 0.10);
+  --mui-palette-action-focus:           rgba(11, 100, 214, 0.12);
+
+  /* ── Shape — comfortable 8px ── */
+  --mui-shape-borderRadius: 8px;
+
+  /* ── Elevation — friendly subtle shadows ── */
+  --mui-shadows-0:  none;
+  --mui-shadows-1:  0px 1px 3px rgba(0,0,0,0.10), 0px 1px 2px rgba(0,0,0,0.06);
+  --mui-shadows-2:  0px 2px 6px rgba(0,0,0,0.10), 0px 1px 4px rgba(0,0,0,0.06);
+  --mui-shadows-3:  0px 4px 12px rgba(0,0,0,0.10), 0px 2px 6px rgba(0,0,0,0.06);
+  --mui-shadows-4:  0px 6px 16px rgba(0,0,0,0.10), 0px 2px 8px rgba(0,0,0,0.06);
+  --mui-shadows-6:  0px 8px 20px rgba(0,0,0,0.10), 0px 3px 10px rgba(0,0,0,0.06);
+  --mui-shadows-8:  0px 10px 24px rgba(0,0,0,0.12), 0px 4px 12px rgba(0,0,0,0.06);
+  --mui-shadows-16: 0px 14px 32px rgba(0,0,0,0.12), 0px 6px 16px rgba(0,0,0,0.08);
+  --mui-shadows-24: 0px 20px 40px rgba(0,0,0,0.14), 0px 8px 20px rgba(0,0,0,0.08);
+
+  /* ── Typography ── */
+  --mui-typography-fontFamily:          "'Plus Jakarta Sans', 'DM Sans', 'Helvetica', sans-serif";
+  --mui-typography-fontSize:            15px;       /* 15px — mobile-readable */
+  --mui-typography-fontWeightLight:     300;
+  --mui-typography-fontWeightRegular:   400;
+  --mui-typography-fontWeightMedium:    500;
+  --mui-typography-fontWeightBold:      600;
+
+  /* ── Spacing — 8px base ── */
+  --mui-spacing: 8px;
+
+  /* ── PWA / Touch tokens ── */
+  --tap-target:           44px;
+  --bottom-nav-height:    56px;
+  --top-bar-height:       56px;
+  --safe-top:             env(safe-area-inset-top, 0px);
+  --safe-bottom:          env(safe-area-inset-bottom, 0px);
+  --safe-left:            env(safe-area-inset-left, 0px);
+  --safe-right:           env(safe-area-inset-right, 0px);
+
+  /* ── Chart palette ── */
+  --chart-1: #0B64D6;
+  --chart-2: #2E7D32;
+  --chart-3: #F57C00;
+  --chart-4: #6A1B9A;
+  --chart-5: #D32F2F;
+
+  /* ── Z-index ── */
+  --mui-zIndex-appBar:   1100;
+  --mui-zIndex-drawer:   1200;
+  --mui-zIndex-modal:    1300;
+  --mui-zIndex-snackbar: 1400;
+  --mui-zIndex-tooltip:  1500;
+
+  /* ── Transitions ── */
+  --mui-transitions-easing-easeInOut:       cubic-bezier(0.4, 0, 0.2, 1);
+  --mui-transitions-duration-standard:      280ms;
+  --mui-transitions-duration-enteringScreen: 225ms;
+  --mui-transitions-duration-leavingScreen:  195ms;
+}
+
+[data-mui-color-scheme="dark"] {
+  --mui-palette-primary-main:           #5A93FF;
+  --mui-palette-primary-light:          #93BFFF;
+  --mui-palette-primary-dark:           #1358C4;
+  --mui-palette-primary-contrastText:   #FFFFFF;
+
+  --mui-palette-secondary-main:         #90A4AE;
+  --mui-palette-secondary-contrastText: rgba(0,0,0,0.87);
+
+  --mui-palette-error-main:    #EF9A9A;
+  --mui-palette-warning-main:  #FFCC80;
+  --mui-palette-info-main:     #81D4FA;
+  --mui-palette-success-main:  #A5D6A7;
+
+  --mui-palette-background-default: #0F1923;
+  --mui-palette-background-paper:   #1A2535;
+
+  --mui-palette-text-primary:   rgba(255,255,255,0.87);
+  --mui-palette-text-secondary: rgba(255,255,255,0.55);
+  --mui-palette-text-disabled:  rgba(255,255,255,0.35);
+
+  --mui-palette-divider:             rgba(255,255,255,0.10);
+  --mui-palette-action-hover:        rgba(90,147,255,0.08);
+  --mui-palette-action-selected:     rgba(90,147,255,0.14);
+  --mui-palette-action-disabledBackground: rgba(255,255,255,0.10);
+
+  --chart-1: #5A93FF;
+  --chart-2: #66BB6A;
+  --chart-3: #FFA726;
+  --chart-4: #AB47BC;
+  --chart-5: #EF5350;
+}
+
+/* ── Safe area awareness ── */
+:root {
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--mui-palette-background-default);
+  color: var(--mui-palette-text-primary);
+  font-family: var(--mui-typography-fontFamily);
+  font-size: var(--mui-typography-fontSize);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Thin scrollbar on desktop */
+@media (hover: hover) {
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--mui-palette-divider); border-radius: 3px; }
+}

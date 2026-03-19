@@ -1,0 +1,145 @@
+/* ============================================================
+   CHAKRA UI — PWA THEME
+   Touch-first. Light + dark. Enterprise blue. 8px radius.
+   Plus Jakarta Sans. Safe-area aware. Three-shell responsive.
+   ============================================================ */
+
+:root {
+  /* --- Brand palette ---------------------------------------- */
+  --pwa-color-primary-50:  #e6effd;
+  --pwa-color-primary-100: #c0d5fa;
+  --pwa-color-primary-200: #91b6f7;
+  --pwa-color-primary-300: #5c93f2;
+  --pwa-color-primary-400: #2f78ec;
+  --pwa-color-primary-500: #0B64D6;  /* enterprise blue — LOCKED */
+  --pwa-color-primary-600: #0958be;
+  --pwa-color-primary-700: #074b9f;
+  --pwa-color-primary-800: #053d80;
+  --pwa-color-primary-900: #032a58;
+
+  /* --- Neutrals --------------------------------------------- */
+  --pwa-color-gray-50:  #f8f9fb;
+  --pwa-color-gray-100: #eef0f5;
+  --pwa-color-gray-200: #dde1eb;
+  --pwa-color-gray-300: #c2c9d9;
+  --pwa-color-gray-400: #9aa4bb;
+  --pwa-color-gray-500: #6e7a95;
+  --pwa-color-gray-600: #4f5b75;
+  --pwa-color-gray-700: #374057;
+  --pwa-color-gray-800: #232c3e;
+  --pwa-color-gray-900: #131826;
+
+  /* --- Semantic surface ------------------------------------- */
+  --pwa-bg:          #f8f9fb;
+  --pwa-surface:     #ffffff;
+  --pwa-sidebar-bg:  #ffffff;
+
+  /* --- Safe area tokens (PWA / native shell) --------------- */
+  --safe-top:    env(safe-area-inset-top,    0px);
+  --safe-right:  env(safe-area-inset-right,  0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left:   env(safe-area-inset-left,   0px);
+
+  /* --- Typography ------------------------------------------- */
+  --pwa-font-body:      'Plus Jakarta Sans', system-ui, sans-serif;
+  --pwa-font-heading:   'Plus Jakarta Sans', system-ui, sans-serif;
+  --pwa-font-mono:      'JetBrains Mono', monospace;
+  --pwa-font-size-base: 15px;
+  --pwa-font-size-min:  12px;   /* LOCKED minimum */
+  --pwa-line-height:    1.55;
+
+  /* --- Radius ---------------------------------------------- */
+  --pwa-radius-sm:   4px;
+  --pwa-radius-md:   8px;   /* default component radius */
+  --pwa-radius-lg:   12px;
+  --pwa-radius-xl:   16px;  /* bottom sheets, modals */
+  --pwa-radius-full: 9999px;
+
+  /* --- Shadows --------------------------------------------- */
+  --pwa-shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --pwa-shadow-sm: 0 2px 6px rgba(0,0,0,0.08);
+  --pwa-shadow-md: 0 4px 14px rgba(0,0,0,0.10);
+  --pwa-shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+
+  /* --- Touch targets --------------------------------------- */
+  --pwa-tap-min:     44px;   /* LOCKED minimum tap target */
+  --pwa-tap-fab:     56px;   /* FAB size */
+
+  /* --- Shell dimensions ------------------------------------ */
+  --pwa-bottom-nav-height:     56px;
+  --pwa-header-height:         56px;
+  --pwa-sidebar-width-tablet:  240px;
+  --pwa-sidebar-width-desktop: 260px;
+
+  /* --- FAB position ---------------------------------------- */
+  --pwa-fab-bottom: calc(var(--pwa-bottom-nav-height) + var(--safe-bottom) + 16px);
+  --pwa-fab-right:  16px;
+
+  /* --- Transitions ----------------------------------------- */
+  --pwa-transition-fast:   150ms ease;
+  --pwa-transition-normal: 250ms ease;
+  --pwa-transition-slow:   350ms ease-in-out;
+
+  /* --- Z-index scale --------------------------------------- */
+  --pwa-z-content:    0;
+  --pwa-z-header:     100;
+  --pwa-z-sidebar:    200;
+  --pwa-z-fab:        250;
+  --pwa-z-overlay:    300;
+  --pwa-z-sheet:      400;
+  --pwa-z-modal:      500;
+  --pwa-z-toast:      600;
+  --pwa-z-offline:    700;
+}
+
+/* Dark mode -------------------------------------------------- */
+[data-theme="dark"] {
+  --pwa-bg:          #121826;
+  --pwa-surface:     #1c2436;
+  --pwa-sidebar-bg:  #1c2436;
+
+  --pwa-color-gray-50:  #131826;
+  --pwa-color-gray-100: #1c2436;
+  --pwa-color-gray-200: #263044;
+  --pwa-color-gray-300: #374057;
+  --pwa-color-gray-400: #4f5b75;
+  --pwa-color-gray-500: #6e7a95;
+  --pwa-color-gray-600: #9aa4bb;
+  --pwa-color-gray-700: #c2c9d9;
+  --pwa-color-gray-800: #dde1eb;
+  --pwa-color-gray-900: #eef0f5;
+
+  --pwa-shadow-sm: 0 2px 6px rgba(0,0,0,0.3);
+  --pwa-shadow-md: 0 4px 14px rgba(0,0,0,0.4);
+  --pwa-shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+/* Offline banner --------------------------------------------- */
+.offline-banner {
+  position: fixed;
+  top: calc(var(--pwa-header-height) + var(--safe-top));
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: #f59e0b;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pwa-font-body);
+  font-size: 13px;
+  font-weight: 500;
+  z-index: var(--pwa-z-offline);
+}
+
+/* Pull-to-refresh container ---------------------------------- */
+.pull-refresh-container {
+  overscroll-behavior-y: contain;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent bounce on body ------------------------------------- */
+body {
+  overscroll-behavior: none;
+}

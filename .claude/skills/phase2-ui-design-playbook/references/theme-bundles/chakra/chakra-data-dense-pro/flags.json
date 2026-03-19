@@ -1,0 +1,91 @@
+{
+  "bundle": "chakra-data-dense-pro",
+  "library": "chakra-ui",
+  "version": "2.x",
+  "colorMode": "both",
+  "defaultColorMode": "system",
+
+  "locked": [
+    {
+      "token": "primary color",
+      "value": "#1350C4",
+      "locked_reason": "Corporate blue is the enterprise brand identity. Cannot be softened or replaced."
+    },
+    {
+      "token": "sidebar background",
+      "value": "#1E2636 (dark navy, both modes)",
+      "locked_reason": "Sidebar remains dark navy regardless of color mode. This is a persistent identity anchor."
+    },
+    {
+      "token": "border radius",
+      "value": "4px (md)",
+      "locked_reason": "4px radius defines enterprise crispness. Larger radii are forbidden (max 6px for modals)."
+    },
+    {
+      "token": "font family",
+      "value": "IBM Plex Sans + IBM Plex Mono",
+      "locked_reason": "IBM Plex is the enterprise font. Do not substitute with system fonts or other typefaces."
+    },
+    {
+      "token": "font size base",
+      "value": "13px",
+      "locked_reason": "Smaller base size enables higher data density. Do not upsize to 14px or 15px."
+    },
+    {
+      "token": "toolbar height",
+      "value": "48px",
+      "locked_reason": "Dense 48px toolbar is a compact-enterprise standard. Not 56px or 64px."
+    },
+    {
+      "token": "table density default",
+      "value": "sm (compact, 36px rows)",
+      "locked_reason": "Data density is the core value proposition of this theme."
+    }
+  ],
+
+  "flags": {
+    "tableDensity": {
+      "default": "compact",
+      "options": ["compact", "standard"],
+      "description": "compact = 36px rows (Chakra size='sm'), standard = 44px rows (size='md'). Relaxed is forbidden.",
+      "chakraMapping": { "compact": "sm", "standard": "md" }
+    },
+    "tableZebra": {
+      "default": true,
+      "description": "Alternating row stripes. variant='striped' on Chakra Table."
+    },
+    "cardStyle": {
+      "default": "elevated",
+      "options": ["elevated", "outline"],
+      "description": "elevated = boxShadow='sm', outline = border='1px solid' borderColor='gray.200'"
+    },
+    "sidebarCollapsible": {
+      "default": true,
+      "description": "Collapses to Drawer on md and below. Sidebar background preserved."
+    },
+    "compactControls": {
+      "default": true,
+      "description": "All Buttons, Inputs, Selects default to size='sm' in this theme."
+    }
+  },
+
+  "agent_instructions": {
+    "imports": [
+      "import { extendTheme, ChakraProvider } from '@chakra-ui/react'"
+    ],
+    "colorScheme": "Always use colorScheme='brand'. Never colorScheme='blue'.",
+    "spacing": "Tight: pt={4} on pages, mb={6} between sections, p={4} on cards.",
+    "shadows": "Neutral shadows only (no tint). boxShadow='none' on Buttons. boxShadow='sm' on Cards.",
+    "tables": "Chakra Table size='sm' (compact) by default. size='lg' is forbidden. Always use Chakra Table components.",
+    "buttons": "Always boxShadow='none'. size='sm' in toolbars/tables. size='md' in forms.",
+    "zIndex": "Always Chakra semantic tokens. Never raw numbers.",
+    "fonts": "Google Fonts: IBM Plex Sans (300,400,500,600,700) + IBM Plex Mono (400,500).",
+    "radius": "borderRadius='md' (4px) everywhere. Max borderRadius='lg' (6px) for modals only.",
+    "sidebar": "Always render sidebar with bg='#1E2636' — never change this value regardless of color mode."
+  },
+
+  "themeObjectReference": {
+    "description": "Paste into extendTheme() config",
+    "code": "const theme = extendTheme({\n  config: {\n    initialColorMode: 'system',\n    useSystemColorMode: true,\n  },\n  colors: {\n    brand: {\n      50:  '#e8eef9',\n      100: '#c4d3f2',\n      200: '#90aee7',\n      300: '#5c89dc',\n      400: '#336cd4',\n      500: '#1350C4',\n      600: '#1147b0',\n      700: '#0e3c96',\n      800: '#0b327d',\n      900: '#082255',\n    },\n  },\n  fonts: {\n    body: \"'IBM Plex Sans', system-ui, sans-serif\",\n    heading: \"'IBM Plex Sans', system-ui, sans-serif\",\n    mono: \"'IBM Plex Mono', 'Fira Code', monospace\",\n  },\n  fontSizes: {\n    xs:  '11px',\n    sm:  '12px',\n    md:  '13px',\n    lg:  '14px',\n    xl:  '16px',\n    '2xl': '18px',\n  },\n  lineHeights: {\n    normal: '1.4',\n    base:   '1.4',\n  },\n  radii: {\n    none: '0',\n    sm:   '2px',\n    md:   '4px',\n    lg:   '6px',\n    xl:   '8px',\n  },\n  shadows: {\n    xs: '0 1px 2px rgba(0,0,0,0.06)',\n    sm: '0 1px 4px rgba(0,0,0,0.08)',\n    md: '0 2px 8px rgba(0,0,0,0.10)',\n    lg: '0 4px 16px rgba(0,0,0,0.12)',\n  },\n  components: {\n    Button: {\n      defaultProps: { colorScheme: 'brand', size: 'sm' },\n      baseStyle: { boxShadow: 'none', _focus: { boxShadow: 'none' } },\n    },\n    Table: {\n      defaultProps: { size: 'sm', variant: 'striped' },\n    },\n    Card: {\n      baseStyle: {\n        container: { borderRadius: 'md', boxShadow: 'sm' },\n      },\n    },\n    Modal: {\n      baseStyle: {\n        dialog: { borderRadius: 'lg' },\n      },\n    },\n  },\n})"
+  }
+}

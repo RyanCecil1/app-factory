@@ -1,0 +1,115 @@
+{
+  "theme": "mui-calm-saas",
+  "version": "1.0.0",
+  "description": "MUI v5 — Light, clean, friendly SaaS. DM Sans, 10px radius, soft indigo, generous spacing.",
+  "baseTheme": "material-ui",
+  "muiVersion": ">=5.14.0",
+  "requiredPackages": [
+    "@mui/material",
+    "@mui/icons-material",
+    "@mui/x-date-pickers",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+
+  "flags": {
+    "colorScheme": {
+      "default": "light",
+      "options": ["light", "dark", "system"],
+      "description": "Active color scheme. Light is the primary experience."
+    },
+    "primaryAccent": {
+      "default": "indigo",
+      "options": ["indigo", "violet", "teal", "blue"],
+      "description": "Primary brand color. indigo=#5C6BC0 · violet=#7E57C2 · teal=#26A69A · blue=#42A5F5"
+    },
+    "cardElevation": {
+      "default": 2,
+      "options": [1, 2, 3],
+      "description": "Default Card elevation. 2 provides warm depth; 1 is flatter."
+    },
+    "drawerStyle": {
+      "default": "light",
+      "options": ["light"],
+      "description": "Drawer always light (paper background). Locked — no dark sidebar in Calm SaaS."
+    },
+    "drawerWidth": {
+      "default": 256,
+      "options": [240, 256, 280],
+      "description": "Sidebar drawer width in px."
+    },
+    "tableComponent": {
+      "default": "mui-table",
+      "options": ["mui-table", "data-grid"],
+      "description": "mui-table=TableContainer+Table+TableRow · data-grid=@mui/x-data-grid density=standard"
+    },
+    "dataGridDensity": {
+      "default": "standard",
+      "options": ["standard", "comfortable"],
+      "description": "DataGrid density when tableComponent=data-grid. Never compact in Calm SaaS."
+    },
+    "metricCardGradient": {
+      "default": true,
+      "options": [true, false],
+      "description": "Subtle gradient on metric card backgrounds."
+    },
+    "buttonShadow": {
+      "default": true,
+      "options": [true, false],
+      "description": "Soft box-shadow on primary contained buttons. Core to the calm warmth."
+    },
+    "listItemRadius": {
+      "default": 10,
+      "options": [8, 10, 12],
+      "description": "Border radius on ListItemButton inside Drawer and lists."
+    },
+    "spacingScale": {
+      "default": "generous",
+      "options": ["generous"],
+      "description": "Generous spacing is locked for Calm SaaS identity."
+    }
+  },
+
+  "locked": [
+    "drawerStyle",
+    "spacingScale",
+    "fontFamily",
+    "dataGridDensityMin",
+    "buttonCase"
+  ],
+
+  "locked_reason": {
+    "drawerStyle": "Light sidebar is a core identity of Calm SaaS. Dark sidebar belongs to Data Dense Pro.",
+    "spacingScale": "Generous whitespace defines the calm experience. Compressing it breaks the theme.",
+    "fontFamily": "DM Sans / Nunito provides the friendly humanist feel. Roboto is not permitted.",
+    "dataGridDensityMin": "Never use DataGrid density=compact in Calm SaaS. Standard minimum.",
+    "buttonCase": "Sentence case. Calm SaaS never uses uppercase button labels."
+  },
+
+  "themeObjectHighlights": {
+    "differences_from_base_mui": {
+      "shape.borderRadius": "10px (vs 4px MUI default)",
+      "Card.borderRadius": "16px via styleOverrides",
+      "Dialog.borderRadius": "20px via styleOverrides",
+      "elevation_tint": "Shadows tinted with primary color (rgba(92,107,192,...)) for warmth",
+      "divider": "Primary-tinted rgba(92,107,192,0.12) instead of rgba(0,0,0,0.12)",
+      "containedButton.shadow": "Soft indigo shadow enabled (disableElevation=false)",
+      "sidebar": "White/paper background, rounded list items, no border-left active bar"
+    }
+  },
+
+  "agent_instructions": {
+    "general": "Always read bundle.rules.md and layout.rules.md before generating UI.",
+    "tone": "This theme is warm and friendly. Write code with generous spacing — pt:4, mb:5, p:3 minimum.",
+    "cards": "Use elevation={2} borderRadius={2} with p:3 padding. Not variant=outlined.",
+    "sidebar": "Light drawer, white background, rounded ListItemButton items. No dark inversion.",
+    "tables": "Use MUI Table+TableContainer for typical lists. DataGrid only for 50+ row datasets. Always standard density.",
+    "buttons": "Primary contained buttons keep their shadow (disableElevation=false). Sentence case always.",
+    "typography": "Page headers get a subtitle. Use Typography variant=body1 color=text.secondary below h4/h5.",
+    "forms": "Generous form field spacing: Stack spacing={3.5}. Full-width inputs. No size=small for primary forms.",
+    "charts": "Use --chart-1 through --chart-5. Donut max 5 segments allowed (more generous than data-dense).",
+    "empty_states": "Always friendly: illustration or large icon + encouraging message + CTA button.",
+    "spacing": "Container maxWidth=lg. pt:4 page top. mb:5 between major sections. Never compress.",
+    "dialogs": "Dialog borderRadius=20px from theme. Always include close button. p:4 inside DialogContent."
+  }
+}

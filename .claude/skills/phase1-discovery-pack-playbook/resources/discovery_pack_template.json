@@ -1,0 +1,36 @@
+{
+  "problem_statement": "",
+  "persona": "",
+  "kpis": [],
+  "mvp_must_haves": [],
+  "not_in_v1": [],
+  "constraints": [],
+  "risks": [
+    {
+      "risk": "",
+      "mitigation": ""
+    }
+  ],
+  "capability_flags": [],
+  "key_decisions": {
+    "accounts": null,
+    "payments": null,
+    "uploads": null,
+    "search": null,
+    "notifications": null,
+    "scheduling": null,
+    "messaging": null,
+    "location": null,
+    "catalog": null,
+    "analytics": null,
+    "integrations": null,
+    "offline": null,
+    "ai": null,
+    "compliance": null,
+    "organizations": null,
+    "localization": null,
+    "accessibility": null
+  },
+  "open_questions": [],
+  "approved": false
+}

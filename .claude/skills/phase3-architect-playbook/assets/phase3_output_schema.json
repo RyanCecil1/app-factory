@@ -1,0 +1,206 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase3Output",
+  "description": "The machine-readable output of the Phase 3 Architecture Agent. Written to phase3_output.json. Consumed by Phase 4 (Build) agent.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "approved",
+    "decisions",
+    "architecture",
+    "erd",
+    "api_contract",
+    "security",
+    "infra",
+    "observability",
+    "pwa_plan",
+    "arb_checklist",
+    "risks",
+    "assumptions",
+    "open_questions"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Artifact version. Start at 0.1.0."
+    },
+    "project_id": {
+      "type": "string",
+      "description": "Matches project_id from phase3_input.json"
+    },
+    "approved": {
+      "type": "boolean",
+      "description": "Default false. Set to true only when ARB APPROVE is given.",
+      "default": false
+    },
+    "decisions": {
+      "type": "object",
+      "description": "Locked architecture decisions resolved from phase3_input.json",
+      "required": ["frontend", "backend", "deploy", "auth_providers", "storage_strategy"],
+      "properties": {
+        "frontend": { "type": "string" },
+        "backend": { "type": "string" },
+        "deploy": { "type": "string" },
+        "auth_providers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Always includes email_password"
+        },
+        "storage_strategy": { "type": "string" },
+        "password_reset": { "type": "boolean", "default": true },
+        "domain_rules_applied": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "The domain_rules from phase3_input.json that were applied"
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "required": ["summary", "components", "data_flow"],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "description": "2-3 sentence plain-English architecture summary"
+        },
+        "components": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of system components and their responsibilities"
+        },
+        "data_flow": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Numbered steps describing how data flows through the system"
+        }
+      }
+    },
+    "erd": {
+      "type": "object",
+      "required": ["tables", "rls_notes"],
+      "properties": {
+        "tables": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of table names in the ERD"
+        },
+        "rls_notes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Plain-English RLS rules per table. Format: 'table_name: ACTION — condition'"
+        }
+      }
+    },
+    "api_contract": {
+      "type": "object",
+      "required": ["endpoints"],
+      "properties": {
+        "endpoints": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of endpoints. Format: 'METHOD /path — summary'"
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "required": ["rls_policies", "storage_policies", "threats"],
+      "properties": {
+        "rls_policies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "storage_policies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "threats": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Threats and their mitigations. Format: 'threat — mitigation'"
+        }
+      }
+    },
+    "infra": {
+      "type": "object",
+      "required": ["deployment", "env_vars", "cost_notes"],
+      "properties": {
+        "deployment": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "env_vars": {
+          "type": "object",
+          "required": ["client_safe", "server_only"],
+          "properties": {
+            "client_safe": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "server_only": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "cost_notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "observability": {
+      "type": "object",
+      "required": ["events", "errors", "metrics"],
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "errors": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metrics": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "pwa_plan": {
+      "type": "object",
+      "required": ["now", "later"],
+      "properties": {
+        "now": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "later": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "arb_checklist": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Each item is a checklist line. Prefix with [x] when passed, [ ] when pending."
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Carried forward from discovery_pack risks + any new architecture risks"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Decisions made without explicit input — document so Phase 4 can validate"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Unresolved questions. Must all be non-blocking for ARB to pass."
+    }
+  }
+}

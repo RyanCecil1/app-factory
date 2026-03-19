@@ -1,0 +1,124 @@
+{
+  "$schema": "pwa-enterprise-flags/v1",
+  "bundle": "PWA Enterprise",
+  "version": "1.0",
+  "description": "Allowed variation flags. Mobile-first. Every flag must work at 390px before being designed at desktop width.",
+
+  "flags": {
+
+    "navStyle": {
+      "type": "enum",
+      "options": ["bottomTab", "topbar"],
+      "default": "bottomTab",
+      "description": "'bottomTab' = bottom tab bar mobile + sidebar tablet+. 'topbar' = hamburger drawer mobile + topbar tablet+."
+    },
+
+    "tabCount": {
+      "type": "enum",
+      "options": ["3", "4", "5"],
+      "default": "4",
+      "description": "Number of bottom tab items. Only applies when navStyle='bottomTab'. Max 5."
+    },
+
+    "tableDensity": {
+      "type": "enum",
+      "options": ["comfortable", "compact"],
+      "default": "comfortable",
+      "description": "Table row height. comfortable=52px, compact=40px. Tables only shown tablet+."
+    },
+
+    "cardStyle": {
+      "type": "enum",
+      "options": ["outlined", "elevated"],
+      "default": "elevated",
+      "description": "'elevated' recommended for PWA — native app card feel."
+    },
+
+    "buttonStyle": {
+      "type": "enum",
+      "options": ["filled", "outlined"],
+      "default": "filled",
+      "description": "Primary CTA treatment."
+    },
+
+    "mobileFormFooter": {
+      "type": "enum",
+      "options": ["sticky", "inline"],
+      "default": "sticky",
+      "description": "'sticky' = fixed bottom bar with Save/Cancel on mobile forms. 'inline' = buttons scroll with form."
+    },
+
+    "overlayPattern": {
+      "type": "enum",
+      "options": ["bottom-sheet", "modal"],
+      "default": "bottom-sheet",
+      "description": "Overlay type. 'bottom-sheet' on mobile (auto-promotes to modal on tablet+). 'modal' always centered."
+    },
+
+    "offlineBanner": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show offline/stale data banner when network is unavailable."
+    },
+
+    "pullToRefresh": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable pull-to-refresh on list screens."
+    },
+
+    "installPrompt": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show PWA install prompt bottom sheet after 2nd session."
+    },
+
+    "pageHeaderDivider": {
+      "type": "boolean",
+      "default": true,
+      "description": "Border-b under page header (tablet+ only — mobile uses top app bar)."
+    },
+
+    "tableStriped": {
+      "type": "boolean",
+      "default": false,
+      "description": "Alternate row shading on tables."
+    },
+
+    "colorMode": {
+      "type": "enum",
+      "options": ["light", "dark", "system"],
+      "default": "system",
+      "description": "PWA respects OS preference by default. 'system' recommended."
+    },
+
+    "chartType": {
+      "type": "enum",
+      "options": ["line", "bar", "area"],
+      "default": "area",
+      "description": "Default chart. 'area' recommended for PWA — reads well on small screens."
+    },
+
+    "listPattern": {
+      "type": "enum",
+      "options": ["simple", "action", "swipe"],
+      "default": "action",
+      "description": "'simple' = label only. 'action' = label + chevron. 'swipe' = swipe-left for actions."
+    }
+
+  },
+
+  "locked": [
+    "All CSS variable values in theme.css",
+    "Border radius (var(--radius) = 0.625rem / 10px)",
+    "Minimum touch target: 44×44px",
+    "Input font-size minimum: 16px (text-base) — prevents iOS zoom",
+    "Typography: Plus Jakarta Sans + Fira Code only",
+    "Icon library: Lucide outline only, stroke 2 on mobile",
+    "Bottom tab max items: 5",
+    "Safe area insets: must be applied to bottom nav and sticky footers",
+    "Viewport meta: width=device-width, initial-scale=1, viewport-fit=cover"
+  ],
+
+  "instructions_for_agents": "This bundle is MOBILE-FIRST. Always start with the 390px mobile layout before designing tablet or desktop. Output config before generating: { navStyle, tabCount, cardStyle, overlayPattern, mobileFormFooter }. Key mobile rules: inputs must be text-base (16px), all touch targets ≥ 44px, bottom sheets preferred over modals, tables only at tablet+. If a design decision isn't covered by a flag, consult bundle.rules.md. Output WARNING rather than guessing."
+}

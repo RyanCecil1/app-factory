@@ -1,0 +1,81 @@
+{
+  "theme": "dark-ops",
+  "version": "1.0.0",
+  "description": "Dark, high-contrast, operator-grade. Monospace, minimal radius, terminal aesthetic.",
+
+  "flags": {
+    "colorScheme": {
+      "default": "dark",
+      "options": ["dark"],
+      "description": "Dark Ops is always dark. Light mode is not supported."
+    },
+    "accentColor": {
+      "default": "cyan",
+      "options": ["cyan", "green", "amber"],
+      "description": "Primary neon accent: cyan (#00ffff) · green (#00ff00) · amber (#ffb300)."
+    },
+    "scanlines": {
+      "default": false,
+      "options": [true, false],
+      "description": "Adds subtle scanline overlay texture via body.scanlines class."
+    },
+    "cornerMarks": {
+      "default": false,
+      "options": [true, false],
+      "description": "Adds L-shaped corner decorations to active cards via .corner-mark class."
+    },
+    "statusBar": {
+      "default": true,
+      "options": [true, false],
+      "description": "Show bottom status bar with user, last action, and system status."
+    },
+    "liveClock": {
+      "default": false,
+      "options": [true, false],
+      "description": "Show HH:MM:SS clock in topbar right region."
+    },
+    "tableDensity": {
+      "default": "compact",
+      "options": ["compact", "default"],
+      "description": "compact=26px rows · default=32px rows."
+    },
+    "navStyle": {
+      "default": "sidebar-dark",
+      "options": ["sidebar-dark", "topnav-only"],
+      "description": "Sidebar (default) or top-nav-only layout."
+    },
+    "alertBrackets": {
+      "default": true,
+      "options": [true, false],
+      "description": "Prefix all status/badge text with [TYPE] bracket notation."
+    },
+    "logAutoScroll": {
+      "default": true,
+      "options": [true, false],
+      "description": "Auto-scroll live log feeds to newest entry."
+    }
+  },
+
+  "locked": [
+    "colorScheme",
+    "radius",
+    "fontFamily"
+  ],
+
+  "locked_reason": {
+    "colorScheme": "Dark Ops has no light mode. The entire theme is built for dark environments.",
+    "radius": "2px radius is a core identity token of the operator aesthetic.",
+    "fontFamily": "Monospace font is required — it is not stylistic, it is functional."
+  },
+
+  "agent_instructions": {
+    "general": "Always read bundle.rules.md and layout.rules.md before generating UI for this theme.",
+    "color": "Only use cyan/green/red as accent colors. Never use purple, pink, or pastel tones.",
+    "text": "All labels, headings, and badges must be uppercase. Body text can be mixed case.",
+    "buttons": "Default to outline-style buttons. Never use filled primary background buttons.",
+    "status": "Every status must be prefixed with bracket notation: [OK], [WARN], [CRIT], [PEND].",
+    "loading": "Never use skeleton loaders. Use [LOADING...] text with blinking cursor only.",
+    "modals": "Use rounded-none on all modals. Backdrop opacity must be 70% minimum.",
+    "charts": "Prefer line charts and area charts for time-series. Bar for comparisons. No pie/donut."
+  }
+}

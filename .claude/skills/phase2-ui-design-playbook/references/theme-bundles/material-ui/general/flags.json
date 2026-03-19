@@ -1,0 +1,155 @@
+{
+  "theme": "material-ui",
+  "version": "1.0.0",
+  "description": "MUI v5 enterprise theme. Material Design 3 informed, light + dark, 8px grid, Roboto.",
+
+  "muiVersion": ">=5.14.0",
+  "requiredPackages": [
+    "@mui/material",
+    "@mui/icons-material",
+    "@mui/x-data-grid",
+    "@mui/x-date-pickers",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+
+  "flags": {
+    "colorScheme": {
+      "default": "light",
+      "options": ["light", "dark", "system"],
+      "description": "Active color scheme. Both light and dark are fully specified in theme.css."
+    },
+    "density": {
+      "default": "compact",
+      "options": ["compact", "standard", "comfortable"],
+      "description": "MUI density prop applied globally via theme. compact=36px rows, standard=52px, comfortable=64px."
+    },
+    "primaryColor": {
+      "default": "blue800",
+      "options": ["blue800", "indigo700", "teal700", "deepPurple700"],
+      "description": "Primary palette base. blue800=#1565C0 · indigo=#303F9F · teal=#00796B · deepPurple=#512DA8"
+    },
+    "drawerVariant": {
+      "default": "permanent",
+      "options": ["permanent", "persistent", "temporary"],
+      "description": "MUI Drawer variant for desktop sidebar."
+    },
+    "drawerWidth": {
+      "default": 240,
+      "options": [200, 240, 260, 280],
+      "description": "Sidebar drawer width in pixels."
+    },
+    "miniDrawer": {
+      "default": false,
+      "options": [true, false],
+      "description": "Collapse sidebar to 72px icon-only mini drawer."
+    },
+    "appBarColor": {
+      "default": "primary",
+      "options": ["primary", "default", "transparent"],
+      "description": "AppBar color prop. primary=brand color · default=paper bg · transparent=none"
+    },
+    "appBarElevation": {
+      "default": 0,
+      "options": [0, 1, 4],
+      "description": "AppBar elevation. 0 with border-bottom is standard enterprise style."
+    },
+    "dataGridVersion": {
+      "default": "community",
+      "options": ["community", "pro", "premium"],
+      "description": "MUI X DataGrid tier. Pro/Premium unlock row grouping, Excel export, column pinning."
+    },
+    "buttonRadius": {
+      "default": 4,
+      "options": [0, 4, 8, 20],
+      "description": "Button border-radius override in px. Overrides theme.shape.borderRadius for buttons only."
+    },
+    "cardElevation": {
+      "default": 1,
+      "options": [0, 1, 2, 4],
+      "description": "Default Card elevation. 0 with variant=outlined for flat; 1 for standard lift."
+    },
+    "rippleEnabled": {
+      "default": true,
+      "options": [true],
+      "description": "Ripple is always enabled. Cannot be disabled — it is a Material Design core interaction."
+    }
+  },
+
+  "locked": [
+    "rippleEnabled",
+    "fontFamily",
+    "spacingBase"
+  ],
+
+  "locked_reason": {
+    "rippleEnabled": "MUI ripple is a core Material interaction signal. Disabling breaks expected feedback and accessibility.",
+    "fontFamily": "Roboto is the Material Design typeface. Changing it requires full theme typography override and is not supported in this bundle.",
+    "spacingBase": "MUI spacing is locked to 8px. All spacing values (sx m/p/gap) multiply this base."
+  },
+
+  "themeObjectReference": {
+    "description": "Use this structure in createTheme() / extendTheme() to match this bundle.",
+    "shape": {
+      "borderRadius": 4
+    },
+    "typography": {
+      "fontFamily": "'Roboto', 'Helvetica', 'Arial', sans-serif",
+      "button": {
+        "textTransform": "uppercase",
+        "fontWeight": 500
+      }
+    },
+    "components": {
+      "MuiButton": {
+        "defaultProps": {
+          "disableElevation": false,
+          "variant": "contained"
+        }
+      },
+      "MuiTextField": {
+        "defaultProps": {
+          "variant": "outlined",
+          "size": "small"
+        }
+      },
+      "MuiCard": {
+        "defaultProps": {
+          "elevation": 1
+        }
+      },
+      "MuiAppBar": {
+        "defaultProps": {
+          "elevation": 0,
+          "color": "primary"
+        },
+        "styleOverrides": {
+          "root": {
+            "borderBottom": "1px solid var(--mui-palette-divider)"
+          }
+        }
+      },
+      "MuiDataGrid": {
+        "defaultProps": {
+          "density": "compact",
+          "disableRowSelectionOnClick": true
+        }
+      }
+    }
+  },
+
+  "agent_instructions": {
+    "general": "Always read bundle.rules.md and layout.rules.md before generating MUI UI.",
+    "imports": "Always import from specific MUI paths for tree-shaking: 'import Button from @mui/material/Button'.",
+    "layout": "Use Box+Stack+Grid primitives. Never write custom flexbox CSS when MUI layout primitives solve it.",
+    "grid": "Always default Grid items to xs=12 first, then add md/lg breakpoints.",
+    "forms": "Default TextField to variant=outlined, size=small, fullWidth. Always provide label prop.",
+    "tables": "Always use @mui/x-data-grid. Never use HTML <table>. Default density=compact.",
+    "elevation": "Card=1, Dialog=24, AppBar=0+border, Drawer=16. Don't add elevation beyond these.",
+    "ripple": "Never add disableRipple to any component. Ripple is required.",
+    "spacing": "All spacing is multiples of 8px via theme.spacing(). Use sx={{m:N, p:N}} not px values.",
+    "zIndex": "Always use theme.zIndex.* constants. Never hardcode z-index values.",
+    "responsive": "Use sx breakpoint objects: sx={{display:{xs:'none',md:'flex'}}}. useMediaQuery for conditional renders.",
+    "darkMode": "Use data-mui-color-scheme attribute or CssVarsProvider. Never use CSS class-based dark mode with MUI."
+  }
+}
